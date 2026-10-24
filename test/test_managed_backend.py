@@ -46,6 +46,12 @@ class TestManagedBackend(unittest.TestCase):
                     ],
                 enabled = True,
                 extra = { },
+                model_aliases = mmgateway.models.model_aliases.Model Aliases(),
+                models = {
+                    'key' : [
+                        'k0'
+                        ]
+                    },
                 name = 'gB:9JLe6iL71-aa-.Ctq:dcsc.3-8:1gAa8Xa6u61ArrlGpCQjkQVRmfnjddwcDM.:fvlxVU:5mAsDwtJsoLm0U2QzcAPbMGoFtYYnOi3Uynm7-iBPXDeXK7FerdNFR',
                 tags = [
                     ''

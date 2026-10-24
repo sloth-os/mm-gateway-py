@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **credentials** | [**List[BackendCredential]**](BackendCredential.md) |  | [optional] 
 **enabled** | **bool** |  | [optional] [default to True]
 **extra** | **Dict[str, object]** |  | [optional] 
+**model_aliases** | **object** | Public alias to active upstream model id, scoped to this backend. | [optional] 
+**models** | **Dict[str, List[str]]** | Active model allowlist by modality. Null uses provider defaults; {} disables all models. | [optional] 
 **name** | **str** |  | 
 **tags** | **List[str]** |  | [optional] 
 **type** | **str** |  | 

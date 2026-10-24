@@ -1,4 +1,4 @@
-# ManagementConfigOutput
+# ManagementConfig
 
 
 ## Properties
@@ -17,19 +17,19 @@ Name | Type | Description | Notes
 ## Example
 
 ```python
-from mmgateway.models.management_config_output import ManagementConfigOutput
+from mmgateway.models.management_config import ManagementConfig
 
 # TODO update the JSON string below
 json = "{}"
-# create an instance of ManagementConfigOutput from a JSON string
-management_config_output_instance = ManagementConfigOutput.from_json(json)
+# create an instance of ManagementConfig from a JSON string
+management_config_instance = ManagementConfig.from_json(json)
 # print the JSON string representation of the object
-print(ManagementConfigOutput.to_json())
+print(ManagementConfig.to_json())
 
 # convert the object into a dict
-management_config_output_dict = management_config_output_instance.to_dict()
-# create an instance of ManagementConfigOutput from a dict
-management_config_output_from_dict = ManagementConfigOutput.from_dict(management_config_output_dict)
+management_config_dict = management_config_instance.to_dict()
+# create an instance of ManagementConfig from a dict
+management_config_from_dict = ManagementConfig.from_dict(management_config_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

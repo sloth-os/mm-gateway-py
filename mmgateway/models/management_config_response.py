@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List
-from mmgateway.models.management_config_output import ManagementConfigOutput
+from mmgateway.models.management_config import ManagementConfig
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,7 +28,7 @@ class ManagementConfigResponse(BaseModel):
     """
     ManagementConfigResponse
     """ # noqa: E501
-    config: ManagementConfigOutput
+    config: ManagementConfig
     persistent: StrictBool
     revision: StrictStr
     __properties: ClassVar[List[str]] = ["config", "persistent", "revision"]
@@ -87,7 +87,7 @@ class ManagementConfigResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "config": ManagementConfigOutput.from_dict(obj["config"]) if obj.get("config") is not None else None,
+            "config": ManagementConfig.from_dict(obj["config"]) if obj.get("config") is not None else None,
             "persistent": obj.get("persistent"),
             "revision": obj.get("revision")
         })

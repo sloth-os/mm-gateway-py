@@ -34,11 +34,13 @@ class ManagedBackend(BaseModel):
     credentials: Optional[List[BackendCredential]] = None
     enabled: Optional[StrictBool] = True
     extra: Optional[Dict[str, Any]] = None
+    model_aliases: Optional[Dict[str, Any]] = Field(default=None, description="Public alias to active upstream model id, scoped to this backend.")
+    models: Optional[Dict[str, List[Annotated[str, Field(min_length=1, strict=True, max_length=256)]]]] = Field(default=None, description="Active model allowlist by modality. Null uses provider defaults; {} disables all models.")
     name: Annotated[str, Field(strict=True)]
     tags: Optional[List[StrictStr]] = None
     type: Annotated[str, Field(min_length=1, strict=True)]
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["api_key", "base_url", "credentials", "enabled", "extra", "name", "tags", "type"]
+    __properties: ClassVar[List[str]] = ["api_key", "base_url", "credentials", "enabled", "extra", "model_aliases", "models", "name", "tags", "type"]
 
     @field_validator('name', mode="before")
     def name_validate_regular_expression(cls, value):
@@ -110,6 +112,11 @@ class ManagedBackend(BaseModel):
         if self.base_url is None and "base_url" in self.model_fields_set:
             _dict['base_url'] = None
 
+        # set to None if models (nullable) is None
+        # and model_fields_set contains the field
+        if self.models is None and "models" in self.model_fields_set:
+            _dict['models'] = None
+
         return _dict
 
     @classmethod
@@ -127,6 +134,8 @@ class ManagedBackend(BaseModel):
             "credentials": [BackendCredential.from_dict(_item) for _item in obj["credentials"]] if obj.get("credentials") is not None else None,
             "enabled": obj.get("enabled") if obj.get("enabled") is not None else True,
             "extra": obj.get("extra"),
+            "model_aliases": obj.get("model_aliases"),
+            "models": obj.get("models"),
             "name": obj.get("name"),
             "tags": obj.get("tags"),
             "type": obj.get("type")

@@ -47,6 +47,20 @@ class TestManagementApi(unittest.TestCase):
         """
         pass
 
+    def test_discover_management_backend_models(self) -> None:
+        """Test case for discover_management_backend_models
+
+        Discover Backend Models
+        """
+        pass
+
+    def test_get_management_builtin_models(self) -> None:
+        """Test case for get_management_builtin_models
+
+        Get Builtin Models
+        """
+        pass
+
     def test_get_management_config(self) -> None:
         """Test case for get_management_config
 

@@ -27,9 +27,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class ManagementConfigOutput(BaseModel):
+class ManagementConfig(BaseModel):
     """
-    ManagementConfigOutput
+    ManagementConfig
     """ # noqa: E501
     backends: Optional[List[ManagedBackend]] = None
     budget_allow_unpriced: Optional[StrictBool] = False
@@ -39,6 +39,7 @@ class ManagementConfigOutput(BaseModel):
     proxies: Optional[List[ManagedProxy]] = None
     routing_default_optimize: Optional[StrictStr] = 'balanced'
     routing_profiles: Optional[Dict[str, ManagedRoutingProfile]] = None
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["backends", "budget_allow_unpriced", "catalog_models", "keys", "outbound_proxy", "proxies", "routing_default_optimize", "routing_profiles"]
 
     @field_validator('routing_default_optimize')
@@ -69,7 +70,7 @@ class ManagementConfigOutput(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of ManagementConfigOutput from a JSON string"""
+        """Create an instance of ManagementConfig from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -81,8 +82,10 @@ class ManagementConfigOutput(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -118,6 +121,11 @@ class ManagementConfigOutput(BaseModel):
                 if self.routing_profiles[_key_routing_profiles]:
                     _field_dict[_key_routing_profiles] = self.routing_profiles[_key_routing_profiles].to_dict()
             _dict['routing_profiles'] = _field_dict
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if outbound_proxy (nullable) is None
         # and model_fields_set contains the field
         if self.outbound_proxy is None and "outbound_proxy" in self.model_fields_set:
@@ -127,7 +135,7 @@ class ManagementConfigOutput(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of ManagementConfigOutput from a dict"""
+        """Create an instance of ManagementConfig from a dict"""
         if obj is None:
             return None
 
@@ -149,6 +157,11 @@ class ManagementConfigOutput(BaseModel):
             if obj.get("routing_profiles") is not None
             else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

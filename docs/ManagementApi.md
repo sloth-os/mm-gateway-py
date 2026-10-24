@@ -7,6 +7,8 @@ Method | HTTP request | Description
 [**delete_management_backend**](ManagementApi.md#delete_management_backend) | **DELETE** /v1/management/backends/{name} | Delete Backend
 [**delete_management_key**](ManagementApi.md#delete_management_key) | **DELETE** /v1/management/keys/{key_id} | Delete Key
 [**delete_management_proxy**](ManagementApi.md#delete_management_proxy) | **DELETE** /v1/management/proxies/{domain} | Delete Proxy
+[**discover_management_backend_models**](ManagementApi.md#discover_management_backend_models) | **POST** /v1/management/backends/discover-models | Discover Backend Models
+[**get_management_builtin_models**](ManagementApi.md#get_management_builtin_models) | **GET** /v1/management/backend-types/{provider_type}/models | Get Builtin Models
 [**get_management_config**](ManagementApi.md#get_management_config) | **GET** /v1/management/config | Get Config
 [**get_management_metrics**](ManagementApi.md#get_management_metrics) | **GET** /v1/management/metrics | Get Metrics
 [**get_management_status**](ManagementApi.md#get_management_status) | **GET** /v1/management/status | Get Status
@@ -266,6 +268,169 @@ Name | Type | Description  | Notes
 **412** | Configuration changed; reload before saving. |  -  |
 **422** | Validation Error |  -  |
 **428** | A current If-Match revision is required. |  -  |
+**503** | No usable generation service is configured. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **discover_management_backend_models**
+> BackendModelDiscovery discover_management_backend_models(managed_backend)
+
+Discover Backend Models
+
+Read the draft backend's upstream models API without saving any configuration.
+
+### Example
+
+* Bearer (Management API key) Authentication (ManagementAuth):
+
+```python
+import mmgateway
+from mmgateway.models.backend_model_discovery import BackendModelDiscovery
+from mmgateway.models.managed_backend import ManagedBackend
+from mmgateway.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mmgateway.Configuration(
+    host = "http://localhost"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Management API key): ManagementAuth
+configuration = mmgateway.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with mmgateway.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mmgateway.ManagementApi(api_client)
+    managed_backend = mmgateway.ManagedBackend() # ManagedBackend | 
+
+    try:
+        # Discover Backend Models
+        api_response = api_instance.discover_management_backend_models(managed_backend)
+        print("The response of ManagementApi->discover_management_backend_models:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ManagementApi->discover_management_backend_models: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **managed_backend** | [**ManagedBackend**](ManagedBackend.md)|  | 
+
+### Return type
+
+[**BackendModelDiscovery**](BackendModelDiscovery.md)
+
+### Authorization
+
+[ManagementAuth](../README.md#ManagementAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**401** | Missing or unknown API key (unauthorized). |  -  |
+**404** | Model or task not found. |  -  |
+**422** | Validation Error |  -  |
+**503** | No usable generation service is configured. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_management_builtin_models**
+> BackendModelCatalog get_management_builtin_models(provider_type)
+
+Get Builtin Models
+
+### Example
+
+* Bearer (Management API key) Authentication (ManagementAuth):
+
+```python
+import mmgateway
+from mmgateway.models.backend_model_catalog import BackendModelCatalog
+from mmgateway.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mmgateway.Configuration(
+    host = "http://localhost"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Management API key): ManagementAuth
+configuration = mmgateway.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with mmgateway.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mmgateway.ManagementApi(api_client)
+    provider_type = 'provider_type_example' # str | 
+
+    try:
+        # Get Builtin Models
+        api_response = api_instance.get_management_builtin_models(provider_type)
+        print("The response of ManagementApi->get_management_builtin_models:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ManagementApi->get_management_builtin_models: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **provider_type** | **str**|  | 
+
+### Return type
+
+[**BackendModelCatalog**](BackendModelCatalog.md)
+
+### Authorization
+
+[ManagementAuth](../README.md#ManagementAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**401** | Missing or unknown API key (unauthorized). |  -  |
+**404** | Model or task not found. |  -  |
+**422** | Validation Error |  -  |
 **503** | No usable generation service is configured. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -930,7 +1095,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **replace_management_config**
-> ManagementConfigResponse replace_management_config(management_config_input, if_match=if_match)
+> ManagementConfigResponse replace_management_config(management_config, if_match=if_match)
 
 Replace Config
 
@@ -940,7 +1105,7 @@ Replace Config
 
 ```python
 import mmgateway
-from mmgateway.models.management_config_input import ManagementConfigInput
+from mmgateway.models.management_config import ManagementConfig
 from mmgateway.models.management_config_response import ManagementConfigResponse
 from mmgateway.rest import ApiException
 from pprint import pprint
@@ -965,12 +1130,12 @@ configuration = mmgateway.Configuration(
 with mmgateway.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mmgateway.ManagementApi(api_client)
-    management_config_input = mmgateway.ManagementConfigInput() # ManagementConfigInput | 
+    management_config = mmgateway.ManagementConfig() # ManagementConfig | 
     if_match = 'if_match_example' # str | Current configuration revision (ETag). (optional)
 
     try:
         # Replace Config
-        api_response = api_instance.replace_management_config(management_config_input, if_match=if_match)
+        api_response = api_instance.replace_management_config(management_config, if_match=if_match)
         print("The response of ManagementApi->replace_management_config:\n")
         pprint(api_response)
     except Exception as e:
@@ -984,7 +1149,7 @@ with mmgateway.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **management_config_input** | [**ManagementConfigInput**](ManagementConfigInput.md)|  | 
+ **management_config** | [**ManagementConfig**](ManagementConfig.md)|  | 
  **if_match** | **str**| Current configuration revision (ETag). | [optional] 
 
 ### Return type

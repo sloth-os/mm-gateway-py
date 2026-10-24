@@ -18,11 +18,14 @@ from mmgateway.models.audio_parameters import AudioParameters
 from mmgateway.models.audio_request import AudioRequest
 from mmgateway.models.audio_task_response import AudioTaskResponse
 from mmgateway.models.backend_credential import BackendCredential
+from mmgateway.models.backend_model_catalog import BackendModelCatalog
+from mmgateway.models.backend_model_discovery import BackendModelDiscovery
 from mmgateway.models.backend_runtime import BackendRuntime
 from mmgateway.models.budget_directive import BudgetDirective
 from mmgateway.models.budget_state import BudgetState
 from mmgateway.models.counter_sample import CounterSample
 from mmgateway.models.dimensions import Dimensions
+from mmgateway.models.discovered_model import DiscoveredModel
 from mmgateway.models.estimate_candidate import EstimateCandidate
 from mmgateway.models.estimate_response import EstimateResponse
 from mmgateway.models.health_response import HealthResponse
@@ -43,8 +46,7 @@ from mmgateway.models.managed_proxy import ManagedProxy
 from mmgateway.models.managed_routing_profile import ManagedRoutingProfile
 from mmgateway.models.managed_task import ManagedTask
 from mmgateway.models.managed_usage import ManagedUsage
-from mmgateway.models.management_config_input import ManagementConfigInput
-from mmgateway.models.management_config_output import ManagementConfigOutput
+from mmgateway.models.management_config import ManagementConfig
 from mmgateway.models.management_config_response import ManagementConfigResponse
 from mmgateway.models.management_metrics import ManagementMetrics
 from mmgateway.models.management_status import ManagementStatus

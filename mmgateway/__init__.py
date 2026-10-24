@@ -40,11 +40,14 @@ __all__ = [
     "AudioRequest",
     "AudioTaskResponse",
     "BackendCredential",
+    "BackendModelCatalog",
+    "BackendModelDiscovery",
     "BackendRuntime",
     "BudgetDirective",
     "BudgetState",
     "CounterSample",
     "Dimensions",
+    "DiscoveredModel",
     "EstimateCandidate",
     "EstimateResponse",
     "HealthResponse",
@@ -65,8 +68,7 @@ __all__ = [
     "ManagedRoutingProfile",
     "ManagedTask",
     "ManagedUsage",
-    "ManagementConfigInput",
-    "ManagementConfigOutput",
+    "ManagementConfig",
     "ManagementConfigResponse",
     "ManagementMetrics",
     "ManagementStatus",
@@ -137,11 +139,14 @@ from mmgateway.models.audio_parameters import AudioParameters as AudioParameters
 from mmgateway.models.audio_request import AudioRequest as AudioRequest
 from mmgateway.models.audio_task_response import AudioTaskResponse as AudioTaskResponse
 from mmgateway.models.backend_credential import BackendCredential as BackendCredential
+from mmgateway.models.backend_model_catalog import BackendModelCatalog as BackendModelCatalog
+from mmgateway.models.backend_model_discovery import BackendModelDiscovery as BackendModelDiscovery
 from mmgateway.models.backend_runtime import BackendRuntime as BackendRuntime
 from mmgateway.models.budget_directive import BudgetDirective as BudgetDirective
 from mmgateway.models.budget_state import BudgetState as BudgetState
 from mmgateway.models.counter_sample import CounterSample as CounterSample
 from mmgateway.models.dimensions import Dimensions as Dimensions
+from mmgateway.models.discovered_model import DiscoveredModel as DiscoveredModel
 from mmgateway.models.estimate_candidate import EstimateCandidate as EstimateCandidate
 from mmgateway.models.estimate_response import EstimateResponse as EstimateResponse
 from mmgateway.models.health_response import HealthResponse as HealthResponse
@@ -162,8 +167,7 @@ from mmgateway.models.managed_proxy import ManagedProxy as ManagedProxy
 from mmgateway.models.managed_routing_profile import ManagedRoutingProfile as ManagedRoutingProfile
 from mmgateway.models.managed_task import ManagedTask as ManagedTask
 from mmgateway.models.managed_usage import ManagedUsage as ManagedUsage
-from mmgateway.models.management_config_input import ManagementConfigInput as ManagementConfigInput
-from mmgateway.models.management_config_output import ManagementConfigOutput as ManagementConfigOutput
+from mmgateway.models.management_config import ManagementConfig as ManagementConfig
 from mmgateway.models.management_config_response import ManagementConfigResponse as ManagementConfigResponse
 from mmgateway.models.management_metrics import ManagementMetrics as ManagementMetrics
 from mmgateway.models.management_status import ManagementStatus as ManagementStatus

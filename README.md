@@ -108,6 +108,8 @@ Class | Method | HTTP request | Description
 *ManagementApi* | [**delete_management_backend**](docs/ManagementApi.md#delete_management_backend) | **DELETE** /v1/management/backends/{name} | Delete Backend
 *ManagementApi* | [**delete_management_key**](docs/ManagementApi.md#delete_management_key) | **DELETE** /v1/management/keys/{key_id} | Delete Key
 *ManagementApi* | [**delete_management_proxy**](docs/ManagementApi.md#delete_management_proxy) | **DELETE** /v1/management/proxies/{domain} | Delete Proxy
+*ManagementApi* | [**discover_management_backend_models**](docs/ManagementApi.md#discover_management_backend_models) | **POST** /v1/management/backends/discover-models | Discover Backend Models
+*ManagementApi* | [**get_management_builtin_models**](docs/ManagementApi.md#get_management_builtin_models) | **GET** /v1/management/backend-types/{provider_type}/models | Get Builtin Models
 *ManagementApi* | [**get_management_config**](docs/ManagementApi.md#get_management_config) | **GET** /v1/management/config | Get Config
 *ManagementApi* | [**get_management_metrics**](docs/ManagementApi.md#get_management_metrics) | **GET** /v1/management/metrics | Get Metrics
 *ManagementApi* | [**get_management_status**](docs/ManagementApi.md#get_management_status) | **GET** /v1/management/status | Get Status
@@ -144,11 +146,14 @@ Class | Method | HTTP request | Description
  - [AudioRequest](docs/AudioRequest.md)
  - [AudioTaskResponse](docs/AudioTaskResponse.md)
  - [BackendCredential](docs/BackendCredential.md)
+ - [BackendModelCatalog](docs/BackendModelCatalog.md)
+ - [BackendModelDiscovery](docs/BackendModelDiscovery.md)
  - [BackendRuntime](docs/BackendRuntime.md)
  - [BudgetDirective](docs/BudgetDirective.md)
  - [BudgetState](docs/BudgetState.md)
  - [CounterSample](docs/CounterSample.md)
  - [Dimensions](docs/Dimensions.md)
+ - [DiscoveredModel](docs/DiscoveredModel.md)
  - [EstimateCandidate](docs/EstimateCandidate.md)
  - [EstimateResponse](docs/EstimateResponse.md)
  - [HealthResponse](docs/HealthResponse.md)
@@ -169,8 +174,7 @@ Class | Method | HTTP request | Description
  - [ManagedRoutingProfile](docs/ManagedRoutingProfile.md)
  - [ManagedTask](docs/ManagedTask.md)
  - [ManagedUsage](docs/ManagedUsage.md)
- - [ManagementConfigInput](docs/ManagementConfigInput.md)
- - [ManagementConfigOutput](docs/ManagementConfigOutput.md)
+ - [ManagementConfig](docs/ManagementConfig.md)
  - [ManagementConfigResponse](docs/ManagementConfigResponse.md)
  - [ManagementMetrics](docs/ManagementMetrics.md)
  - [ManagementStatus](docs/ManagementStatus.md)

@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**config** | [**ManagementConfigOutput**](ManagementConfigOutput.md) |  | 
+**config** | [**ManagementConfig**](ManagementConfig.md) |  | 
 **persistent** | **bool** |  | 
 **revision** | **str** |  | 
 

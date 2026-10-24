@@ -14,10 +14,10 @@
 
 import unittest
 
-from mmgateway.models.management_config_output import ManagementConfigOutput
+from mmgateway.models.management_config import ManagementConfig
 
-class TestManagementConfigOutput(unittest.TestCase):
-    """ManagementConfigOutput unit test stubs"""
+class TestManagementConfig(unittest.TestCase):
+    """ManagementConfig unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,16 +25,16 @@ class TestManagementConfigOutput(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> ManagementConfigOutput:
-        """Test ManagementConfigOutput
+    def make_instance(self, include_optional) -> ManagementConfig:
+        """Test ManagementConfig
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `ManagementConfigOutput`
+        # uncomment below to create an instance of `ManagementConfig`
         """
-        model = ManagementConfigOutput()
+        model = ManagementConfig()
         if include_optional:
-            return ManagementConfigOutput(
+            return ManagementConfig(
                 backends = [
                     mmgateway.models.managed_backend.ManagedBackend(
                         api_key = '', 
@@ -48,6 +48,12 @@ class TestManagementConfigOutput(unittest.TestCase):
                             ], 
                         enabled = True, 
                         extra = { }, 
+                        model_aliases = mmgateway.models.model_aliases.Model Aliases(), 
+                        models = {
+                            'key' : [
+                                'k0'
+                                ]
+                            }, 
                         name = 'gB:9JLe6iL71-aa-.Ctq:dcsc.3-8:1gAa8Xa6u61ArrlGpCQjkQVRmfnjddwcDM.:fvlxVU:5mAsDwtJsoLm0U2QzcAPbMGoFtYYnOi3Uynm7-iBPXDeXK7FerdNFR', 
                         tags = [
                             ''
@@ -115,12 +121,12 @@ class TestManagementConfigOutput(unittest.TestCase):
                     }
             )
         else:
-            return ManagementConfigOutput(
+            return ManagementConfig(
         )
         """
 
-    def testManagementConfigOutput(self):
-        """Test ManagementConfigOutput"""
+    def testManagementConfig(self):
+        """Test ManagementConfig"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 
