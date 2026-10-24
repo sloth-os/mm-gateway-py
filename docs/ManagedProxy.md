@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **accounts** | [**List[ProxyAccount]**](ProxyAccount.md) |  | [optional] 
+**auth_plugin** | **str** | Plugin providing on_backend_request for HTTP proxy authentication. | [optional] 
 **base_url** | **str** |  | 
 **domain** | **str** |  | [optional] 
 **enabled** | **bool** |  | [optional] [default to True]

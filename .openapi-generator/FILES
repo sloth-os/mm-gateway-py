@@ -20,6 +20,7 @@ docs/Dimensions.md
 docs/DiscoveredModel.md
 docs/EstimateCandidate.md
 docs/EstimateResponse.md
+docs/GitHubPluginInstall.md
 docs/HealthResponse.md
 docs/HistogramSample.md
 docs/ImageInput.md
@@ -59,6 +60,12 @@ docs/MusicOutput.md
 docs/MusicParameters.md
 docs/MusicRequest.md
 docs/MusicTaskResponse.md
+docs/PluginDiscoveryError.md
+docs/PluginEntry.md
+docs/PluginManifest.md
+docs/PluginOptions.md
+docs/PluginSource.md
+docs/PluginStore.md
 docs/ProblemDetail.md
 docs/ProxyAccount.md
 docs/ProxyApi.md
@@ -118,6 +125,7 @@ mmgateway/models/dimensions.py
 mmgateway/models/discovered_model.py
 mmgateway/models/estimate_candidate.py
 mmgateway/models/estimate_response.py
+mmgateway/models/git_hub_plugin_install.py
 mmgateway/models/health_response.py
 mmgateway/models/histogram_sample.py
 mmgateway/models/image_input.py
@@ -153,6 +161,12 @@ mmgateway/models/music_output.py
 mmgateway/models/music_parameters.py
 mmgateway/models/music_request.py
 mmgateway/models/music_task_response.py
+mmgateway/models/plugin_discovery_error.py
+mmgateway/models/plugin_entry.py
+mmgateway/models/plugin_manifest.py
+mmgateway/models/plugin_options.py
+mmgateway/models/plugin_source.py
+mmgateway/models/plugin_store.py
 mmgateway/models/problem_detail.py
 mmgateway/models/proxy_account.py
 mmgateway/models/proxy_runtime.py
@@ -202,6 +216,7 @@ test/test_dimensions.py
 test/test_discovered_model.py
 test/test_estimate_candidate.py
 test/test_estimate_response.py
+test/test_git_hub_plugin_install.py
 test/test_health_response.py
 test/test_histogram_sample.py
 test/test_image_input.py
@@ -241,6 +256,12 @@ test/test_music_output.py
 test/test_music_parameters.py
 test/test_music_request.py
 test/test_music_task_response.py
+test/test_plugin_discovery_error.py
+test/test_plugin_entry.py
+test/test_plugin_manifest.py
+test/test_plugin_options.py
+test/test_plugin_source.py
+test/test_plugin_store.py
 test/test_problem_detail.py
 test/test_proxy_account.py
 test/test_proxy_api.py

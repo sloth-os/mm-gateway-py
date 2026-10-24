@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **estimated_cost** | **float** |  | [optional] 
 **lifecycle** | **str** |  | [optional] [default to 'active']
 **model** | **str** |  | 
-**reason** | **str** | Why the candidate is not admissible: limits, retired, max_cost, unpriced or budget. | [optional] 
+**reason** | **str** | Why the candidate is not admissible: limits, retired, max_cost, unpriced, budget or plugin_policy. | [optional] 
 
 ## Example
 

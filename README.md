@@ -107,18 +107,24 @@ Class | Method | HTTP request | Description
 *ImagesApi* | [**get_image**](docs/ImagesApi.md#get_image) | **GET** /v1/images/{image_id} | Retrieve an image task
 *ManagementApi* | [**delete_management_backend**](docs/ManagementApi.md#delete_management_backend) | **DELETE** /v1/management/backends/{name} | Delete Backend
 *ManagementApi* | [**delete_management_key**](docs/ManagementApi.md#delete_management_key) | **DELETE** /v1/management/keys/{key_id} | Delete Key
+*ManagementApi* | [**delete_management_plugin**](docs/ManagementApi.md#delete_management_plugin) | **DELETE** /v1/management/plugins/{plugin_id} | Delete Plugin
 *ManagementApi* | [**delete_management_proxy**](docs/ManagementApi.md#delete_management_proxy) | **DELETE** /v1/management/proxies/{domain} | Delete Proxy
 *ManagementApi* | [**discover_management_backend_models**](docs/ManagementApi.md#discover_management_backend_models) | **POST** /v1/management/backends/discover-models | Discover Backend Models
 *ManagementApi* | [**get_management_builtin_models**](docs/ManagementApi.md#get_management_builtin_models) | **GET** /v1/management/backend-types/{provider_type}/models | Get Builtin Models
 *ManagementApi* | [**get_management_config**](docs/ManagementApi.md#get_management_config) | **GET** /v1/management/config | Get Config
 *ManagementApi* | [**get_management_metrics**](docs/ManagementApi.md#get_management_metrics) | **GET** /v1/management/metrics | Get Metrics
+*ManagementApi* | [**get_management_plugin_store**](docs/ManagementApi.md#get_management_plugin_store) | **GET** /v1/management/plugins | Get Store
 *ManagementApi* | [**get_management_status**](docs/ManagementApi.md#get_management_status) | **GET** /v1/management/status | Get Status
+*ManagementApi* | [**install_management_git_hub_plugin**](docs/ManagementApi.md#install_management_git_hub_plugin) | **POST** /v1/management/plugins/install | Install Github
 *ManagementApi* | [**list_management_tasks**](docs/ManagementApi.md#list_management_tasks) | **GET** /v1/management/tasks | List Tasks
 *ManagementApi* | [**list_management_usage**](docs/ManagementApi.md#list_management_usage) | **GET** /v1/management/usage | List Usage
 *ManagementApi* | [**put_management_backend**](docs/ManagementApi.md#put_management_backend) | **PUT** /v1/management/backends/{name} | Put Backend
 *ManagementApi* | [**put_management_key**](docs/ManagementApi.md#put_management_key) | **PUT** /v1/management/keys/{key_id} | Put Key
+*ManagementApi* | [**put_management_plugin**](docs/ManagementApi.md#put_management_plugin) | **PUT** /v1/management/plugins/{plugin_id} | Put Plugin
 *ManagementApi* | [**put_management_proxy**](docs/ManagementApi.md#put_management_proxy) | **PUT** /v1/management/proxies/{domain} | Put Proxy
+*ManagementApi* | [**reload_management_plugin**](docs/ManagementApi.md#reload_management_plugin) | **POST** /v1/management/plugins/{plugin_id}/reload | Reload Plugin
 *ManagementApi* | [**replace_management_config**](docs/ManagementApi.md#replace_management_config) | **PUT** /v1/management/config | Replace Config
+*ManagementApi* | [**update_management_git_hub_plugin**](docs/ManagementApi.md#update_management_git_hub_plugin) | **POST** /v1/management/plugins/{plugin_id}/update | Update Plugin
 *MetaApi* | [**get_health**](docs/MetaApi.md#get_health) | **GET** /health | Health
 *MetaApi* | [**get_metrics**](docs/MetaApi.md#get_metrics) | **GET** /metrics | Metrics
 *MetaApi* | [**list_model_limits**](docs/MetaApi.md#list_model_limits) | **GET** /v1/models/limits | List Model Limits
@@ -156,6 +162,7 @@ Class | Method | HTTP request | Description
  - [DiscoveredModel](docs/DiscoveredModel.md)
  - [EstimateCandidate](docs/EstimateCandidate.md)
  - [EstimateResponse](docs/EstimateResponse.md)
+ - [GitHubPluginInstall](docs/GitHubPluginInstall.md)
  - [HealthResponse](docs/HealthResponse.md)
  - [HistogramSample](docs/HistogramSample.md)
  - [ImageInput](docs/ImageInput.md)
@@ -191,6 +198,12 @@ Class | Method | HTTP request | Description
  - [MusicParameters](docs/MusicParameters.md)
  - [MusicRequest](docs/MusicRequest.md)
  - [MusicTaskResponse](docs/MusicTaskResponse.md)
+ - [PluginDiscoveryError](docs/PluginDiscoveryError.md)
+ - [PluginEntry](docs/PluginEntry.md)
+ - [PluginManifest](docs/PluginManifest.md)
+ - [PluginOptions](docs/PluginOptions.md)
+ - [PluginSource](docs/PluginSource.md)
+ - [PluginStore](docs/PluginStore.md)
  - [ProblemDetail](docs/ProblemDetail.md)
  - [ProxyAccount](docs/ProxyAccount.md)
  - [ProxyRuntime](docs/ProxyRuntime.md)

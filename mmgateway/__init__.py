@@ -50,6 +50,7 @@ __all__ = [
     "DiscoveredModel",
     "EstimateCandidate",
     "EstimateResponse",
+    "GitHubPluginInstall",
     "HealthResponse",
     "HistogramSample",
     "ImageInput",
@@ -85,6 +86,12 @@ __all__ = [
     "MusicParameters",
     "MusicRequest",
     "MusicTaskResponse",
+    "PluginDiscoveryError",
+    "PluginEntry",
+    "PluginManifest",
+    "PluginOptions",
+    "PluginSource",
+    "PluginStore",
     "ProblemDetail",
     "ProxyAccount",
     "ProxyRuntime",
@@ -149,6 +156,7 @@ from mmgateway.models.dimensions import Dimensions as Dimensions
 from mmgateway.models.discovered_model import DiscoveredModel as DiscoveredModel
 from mmgateway.models.estimate_candidate import EstimateCandidate as EstimateCandidate
 from mmgateway.models.estimate_response import EstimateResponse as EstimateResponse
+from mmgateway.models.git_hub_plugin_install import GitHubPluginInstall as GitHubPluginInstall
 from mmgateway.models.health_response import HealthResponse as HealthResponse
 from mmgateway.models.histogram_sample import HistogramSample as HistogramSample
 from mmgateway.models.image_input import ImageInput as ImageInput
@@ -184,6 +192,12 @@ from mmgateway.models.music_output import MusicOutput as MusicOutput
 from mmgateway.models.music_parameters import MusicParameters as MusicParameters
 from mmgateway.models.music_request import MusicRequest as MusicRequest
 from mmgateway.models.music_task_response import MusicTaskResponse as MusicTaskResponse
+from mmgateway.models.plugin_discovery_error import PluginDiscoveryError as PluginDiscoveryError
+from mmgateway.models.plugin_entry import PluginEntry as PluginEntry
+from mmgateway.models.plugin_manifest import PluginManifest as PluginManifest
+from mmgateway.models.plugin_options import PluginOptions as PluginOptions
+from mmgateway.models.plugin_source import PluginSource as PluginSource
+from mmgateway.models.plugin_store import PluginStore as PluginStore
 from mmgateway.models.problem_detail import ProblemDetail as ProblemDetail
 from mmgateway.models.proxy_account import ProxyAccount as ProxyAccount
 from mmgateway.models.proxy_runtime import ProxyRuntime as ProxyRuntime

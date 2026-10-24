@@ -28,6 +28,7 @@ from mmgateway.models.dimensions import Dimensions
 from mmgateway.models.discovered_model import DiscoveredModel
 from mmgateway.models.estimate_candidate import EstimateCandidate
 from mmgateway.models.estimate_response import EstimateResponse
+from mmgateway.models.git_hub_plugin_install import GitHubPluginInstall
 from mmgateway.models.health_response import HealthResponse
 from mmgateway.models.histogram_sample import HistogramSample
 from mmgateway.models.image_input import ImageInput
@@ -63,6 +64,12 @@ from mmgateway.models.music_output import MusicOutput
 from mmgateway.models.music_parameters import MusicParameters
 from mmgateway.models.music_request import MusicRequest
 from mmgateway.models.music_task_response import MusicTaskResponse
+from mmgateway.models.plugin_discovery_error import PluginDiscoveryError
+from mmgateway.models.plugin_entry import PluginEntry
+from mmgateway.models.plugin_manifest import PluginManifest
+from mmgateway.models.plugin_options import PluginOptions
+from mmgateway.models.plugin_source import PluginSource
+from mmgateway.models.plugin_store import PluginStore
 from mmgateway.models.problem_detail import ProblemDetail
 from mmgateway.models.proxy_account import ProxyAccount
 from mmgateway.models.proxy_runtime import ProxyRuntime

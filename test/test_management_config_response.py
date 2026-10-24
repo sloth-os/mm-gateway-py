@@ -98,6 +98,7 @@ class TestManagementConfigResponse(unittest.TestCase):
                                         }, 
                                     id = 'gB:9JLe6iL71-aa-.Ctq:dcsc.3-8:1gAa8Xa6u61ArrlGpCQjkQVRmfnjddwcDM.:fvlxVU:5mAsDwtJsoLm0U2QzcAPbMGoFtYYnOi3Uynm7-iBPXDeXK7FerdNFR', )
                                 ], 
+                            auth_plugin = '', 
                             base_url = '', 
                             domain = '', 
                             enabled = True, 
@@ -186,6 +187,7 @@ class TestManagementConfigResponse(unittest.TestCase):
                                         }, 
                                     id = 'gB:9JLe6iL71-aa-.Ctq:dcsc.3-8:1gAa8Xa6u61ArrlGpCQjkQVRmfnjddwcDM.:fvlxVU:5mAsDwtJsoLm0U2QzcAPbMGoFtYYnOi3Uynm7-iBPXDeXK7FerdNFR', )
                                 ], 
+                            auth_plugin = '', 
                             base_url = '', 
                             domain = '', 
                             enabled = True, 

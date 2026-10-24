@@ -30,6 +30,7 @@ class ManagedProxy(BaseModel):
     ManagedProxy
     """ # noqa: E501
     accounts: Optional[List[ProxyAccount]] = None
+    auth_plugin: Optional[StrictStr] = Field(default=None, description="Plugin providing on_backend_request for HTTP proxy authentication.")
     base_url: StrictStr
     domain: Optional[StrictStr] = None
     enabled: Optional[StrictBool] = True
@@ -37,7 +38,7 @@ class ManagedProxy(BaseModel):
     outbound_proxy: Optional[StrictStr] = None
     tags: Optional[List[StrictStr]] = None
     timeout: Optional[Union[Annotated[float, Field(strict=True, gt=0.0)], Annotated[int, Field(strict=True, gt=0)]]] = 120
-    __properties: ClassVar[List[str]] = ["accounts", "base_url", "domain", "enabled", "headers", "outbound_proxy", "tags", "timeout"]
+    __properties: ClassVar[List[str]] = ["accounts", "auth_plugin", "base_url", "domain", "enabled", "headers", "outbound_proxy", "tags", "timeout"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -85,6 +86,11 @@ class ManagedProxy(BaseModel):
                 if _item_accounts:
                     _items.append(_item_accounts.to_dict())
             _dict['accounts'] = _items
+        # set to None if auth_plugin (nullable) is None
+        # and model_fields_set contains the field
+        if self.auth_plugin is None and "auth_plugin" in self.model_fields_set:
+            _dict['auth_plugin'] = None
+
         # set to None if domain (nullable) is None
         # and model_fields_set contains the field
         if self.domain is None and "domain" in self.model_fields_set:
@@ -108,6 +114,7 @@ class ManagedProxy(BaseModel):
 
         _obj = cls.model_validate({
             "accounts": [ProxyAccount.from_dict(_item) for _item in obj["accounts"]] if obj.get("accounts") is not None else None,
+            "auth_plugin": obj.get("auth_plugin"),
             "base_url": obj.get("base_url"),
             "domain": obj.get("domain"),
             "enabled": obj.get("enabled") if obj.get("enabled") is not None else True,

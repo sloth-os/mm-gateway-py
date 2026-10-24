@@ -31,7 +31,7 @@ class EstimateCandidate(BaseModel):
     estimated_cost: Optional[Union[StrictFloat, StrictInt]] = None
     lifecycle: Optional[StrictStr] = 'active'
     model: StrictStr
-    reason: Optional[StrictStr] = Field(default=None, description="Why the candidate is not admissible: limits, retired, max_cost, unpriced or budget.")
+    reason: Optional[StrictStr] = Field(default=None, description="Why the candidate is not admissible: limits, retired, max_cost, unpriced, budget or plugin_policy.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["admissible", "estimated_cost", "lifecycle", "model", "reason"]
 

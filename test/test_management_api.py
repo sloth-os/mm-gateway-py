@@ -40,6 +40,13 @@ class TestManagementApi(unittest.TestCase):
         """
         pass
 
+    def test_delete_management_plugin(self) -> None:
+        """Test case for delete_management_plugin
+
+        Delete Plugin
+        """
+        pass
+
     def test_delete_management_proxy(self) -> None:
         """Test case for delete_management_proxy
 
@@ -75,10 +82,24 @@ class TestManagementApi(unittest.TestCase):
         """
         pass
 
+    def test_get_management_plugin_store(self) -> None:
+        """Test case for get_management_plugin_store
+
+        Get Store
+        """
+        pass
+
     def test_get_management_status(self) -> None:
         """Test case for get_management_status
 
         Get Status
+        """
+        pass
+
+    def test_install_management_git_hub_plugin(self) -> None:
+        """Test case for install_management_git_hub_plugin
+
+        Install Github
         """
         pass
 
@@ -110,6 +131,13 @@ class TestManagementApi(unittest.TestCase):
         """
         pass
 
+    def test_put_management_plugin(self) -> None:
+        """Test case for put_management_plugin
+
+        Put Plugin
+        """
+        pass
+
     def test_put_management_proxy(self) -> None:
         """Test case for put_management_proxy
 
@@ -117,10 +145,24 @@ class TestManagementApi(unittest.TestCase):
         """
         pass
 
+    def test_reload_management_plugin(self) -> None:
+        """Test case for reload_management_plugin
+
+        Reload Plugin
+        """
+        pass
+
     def test_replace_management_config(self) -> None:
         """Test case for replace_management_config
 
         Replace Config
+        """
+        pass
+
+    def test_update_management_git_hub_plugin(self) -> None:
+        """Test case for update_management_git_hub_plugin
+
+        Update Plugin
         """
         pass
 
