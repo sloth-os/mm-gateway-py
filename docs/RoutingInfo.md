@@ -6,6 +6,7 @@ How auto mode served a task (docs/design/auto-mode.md#fallbacks).
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**adjustments** | [**List[RoutingAdjustment]**](RoutingAdjustment.md) |  | [optional] 
 **attempts** | **int** |  | [optional] [default to 1]
 **budget** | [**BudgetState**](BudgetState.md) |  | [optional] 
 **estimated_cost** | **float** |  | [optional] 

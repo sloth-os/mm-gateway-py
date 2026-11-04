@@ -35,6 +35,9 @@ class TestRoutingInfo(unittest.TestCase):
         model = RoutingInfo()
         if include_optional:
             return RoutingInfo(
+                adjustments = [
+                    { }
+                    ],
                 attempts = 56,
                 budget = {
                     'key' : null

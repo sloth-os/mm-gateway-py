@@ -71,6 +71,7 @@ docs/ProxyAccount.md
 docs/ProxyApi.md
 docs/ProxyRuntime.md
 docs/ResourceLinks.md
+docs/RoutingAdjustment.md
 docs/RoutingDirective.md
 docs/RoutingInfo.md
 docs/SelectionHealth.md
@@ -171,6 +172,7 @@ mmgateway/models/problem_detail.py
 mmgateway/models/proxy_account.py
 mmgateway/models/proxy_runtime.py
 mmgateway/models/resource_links.py
+mmgateway/models/routing_adjustment.py
 mmgateway/models/routing_directive.py
 mmgateway/models/routing_info.py
 mmgateway/models/selection_health.py
@@ -267,6 +269,7 @@ test/test_proxy_account.py
 test/test_proxy_api.py
 test/test_proxy_runtime.py
 test/test_resource_links.py
+test/test_routing_adjustment.py
 test/test_routing_directive.py
 test/test_routing_info.py
 test/test_selection_health.py

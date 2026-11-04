@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from mmgateway.models.budget_state import BudgetState
+from mmgateway.models.routing_adjustment import RoutingAdjustment
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,6 +29,7 @@ class RoutingInfo(BaseModel):
     """
     How auto mode served a task (docs/design/auto-mode.md#fallbacks).
     """ # noqa: E501
+    adjustments: Optional[List[RoutingAdjustment]] = None
     attempts: Optional[StrictInt] = 1
     budget: Optional[BudgetState] = None
     estimated_cost: Optional[Union[StrictFloat, StrictInt]] = None
@@ -36,7 +38,7 @@ class RoutingInfo(BaseModel):
     optimize: Optional[StrictStr] = 'balanced'
     requested_model: StrictStr
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["attempts", "budget", "estimated_cost", "fallback", "fallback_reason", "optimize", "requested_model"]
+    __properties: ClassVar[List[str]] = ["adjustments", "attempts", "budget", "estimated_cost", "fallback", "fallback_reason", "optimize", "requested_model"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -79,6 +81,13 @@ class RoutingInfo(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in adjustments (list)
+        _items = []
+        if self.adjustments:
+            for _item_adjustments in self.adjustments:
+                if _item_adjustments:
+                    _items.append(_item_adjustments.to_dict())
+            _dict['adjustments'] = _items
         # override the default output from pydantic by calling `to_dict()` of budget
         if self.budget:
             _dict['budget'] = self.budget.to_dict()
@@ -114,6 +123,7 @@ class RoutingInfo(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "adjustments": [RoutingAdjustment.from_dict(_item) for _item in obj["adjustments"]] if obj.get("adjustments") is not None else None,
             "attempts": obj.get("attempts") if obj.get("attempts") is not None else 1,
             "budget": BudgetState.from_dict(obj["budget"]) if obj.get("budget") is not None else None,
             "estimated_cost": obj.get("estimated_cost"),

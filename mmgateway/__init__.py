@@ -96,6 +96,7 @@ __all__ = [
     "ProxyAccount",
     "ProxyRuntime",
     "ResourceLinks",
+    "RoutingAdjustment",
     "RoutingDirective",
     "RoutingInfo",
     "SelectionHealth",
@@ -202,6 +203,7 @@ from mmgateway.models.problem_detail import ProblemDetail as ProblemDetail
 from mmgateway.models.proxy_account import ProxyAccount as ProxyAccount
 from mmgateway.models.proxy_runtime import ProxyRuntime as ProxyRuntime
 from mmgateway.models.resource_links import ResourceLinks as ResourceLinks
+from mmgateway.models.routing_adjustment import RoutingAdjustment as RoutingAdjustment
 from mmgateway.models.routing_directive import RoutingDirective as RoutingDirective
 from mmgateway.models.routing_info import RoutingInfo as RoutingInfo
 from mmgateway.models.selection_health import SelectionHealth as SelectionHealth
