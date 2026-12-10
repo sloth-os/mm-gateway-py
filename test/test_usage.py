@@ -40,6 +40,7 @@ class TestUsage(unittest.TestCase):
                 currency = 'USD',
                 duration_seconds = 1.337,
                 input_characters = 56,
+                input_duration_seconds = 1.337,
                 input_tokens = 56,
                 output_count = 56,
                 output_tokens = 56,

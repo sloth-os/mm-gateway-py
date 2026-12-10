@@ -49,6 +49,7 @@ class TestVideoParameters(unittest.TestCase):
                 include_last_frame = True,
                 motion_intensity = 0.0,
                 negative_prompt = '',
+                operation = 'generate',
                 seed = 56,
                 watermark = True
             )

@@ -32,12 +32,13 @@ class Usage(BaseModel):
     currency: Optional[StrictStr] = None
     duration_seconds: Optional[Union[StrictFloat, StrictInt]] = None
     input_characters: Optional[StrictInt] = None
+    input_duration_seconds: Optional[Union[StrictFloat, StrictInt]] = None
     input_tokens: Optional[StrictInt] = None
     output_count: Optional[StrictInt] = None
     output_tokens: Optional[StrictInt] = None
     total_tokens: Optional[StrictInt] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["cost", "cost_source", "currency", "duration_seconds", "input_characters", "input_tokens", "output_count", "output_tokens", "total_tokens"]
+    __properties: ClassVar[List[str]] = ["cost", "cost_source", "currency", "duration_seconds", "input_characters", "input_duration_seconds", "input_tokens", "output_count", "output_tokens", "total_tokens"]
 
     @field_validator('cost_source')
     def cost_source_validate_enum(cls, value):
@@ -130,6 +131,11 @@ class Usage(BaseModel):
         if self.input_characters is None and "input_characters" in self.model_fields_set:
             _dict['input_characters'] = None
 
+        # set to None if input_duration_seconds (nullable) is None
+        # and model_fields_set contains the field
+        if self.input_duration_seconds is None and "input_duration_seconds" in self.model_fields_set:
+            _dict['input_duration_seconds'] = None
+
         # set to None if input_tokens (nullable) is None
         # and model_fields_set contains the field
         if self.input_tokens is None and "input_tokens" in self.model_fields_set:
@@ -167,6 +173,7 @@ class Usage(BaseModel):
             "currency": obj.get("currency"),
             "duration_seconds": obj.get("duration_seconds"),
             "input_characters": obj.get("input_characters"),
+            "input_duration_seconds": obj.get("input_duration_seconds"),
             "input_tokens": obj.get("input_tokens"),
             "output_count": obj.get("output_count"),
             "output_tokens": obj.get("output_tokens"),

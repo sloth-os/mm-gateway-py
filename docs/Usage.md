@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **currency** | **str** |  | [optional] 
 **duration_seconds** | **float** |  | [optional] 
 **input_characters** | **int** |  | [optional] 
+**input_duration_seconds** | **float** |  | [optional] 
 **input_tokens** | **int** |  | [optional] 
 **output_count** | **int** |  | [optional] 
 **output_tokens** | **int** |  | [optional] 

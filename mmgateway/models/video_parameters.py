@@ -41,9 +41,10 @@ class VideoParameters(BaseModel):
     include_last_frame: Optional[StrictBool] = None
     motion_intensity: Optional[Annotated[int, Field(le=255, strict=True, ge=0)]] = None
     negative_prompt: Optional[StrictStr] = None
+    operation: Optional[StrictStr] = None
     seed: Optional[StrictInt] = None
     watermark: Optional[StrictBool] = None
-    __properties: ClassVar[List[str]] = ["camera_motion", "dimensions", "duration_seconds", "enhance_prompt", "file_format", "fps", "frame_count", "guidance_scale", "include_audio", "include_last_frame", "motion_intensity", "negative_prompt", "seed", "watermark"]
+    __properties: ClassVar[List[str]] = ["camera_motion", "dimensions", "duration_seconds", "enhance_prompt", "file_format", "fps", "frame_count", "guidance_scale", "include_audio", "include_last_frame", "motion_intensity", "negative_prompt", "operation", "seed", "watermark"]
 
     @field_validator('camera_motion')
     def camera_motion_validate_enum(cls, value):
@@ -53,6 +54,16 @@ class VideoParameters(BaseModel):
 
         if value not in set(['auto', 'fixed']):
             raise ValueError("must be one of enum values ('auto', 'fixed')")
+        return value
+
+    @field_validator('operation')
+    def operation_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['generate', 'edit', 'extend']):
+            raise ValueError("must be one of enum values ('generate', 'edit', 'extend')")
         return value
 
     model_config = ConfigDict(
@@ -157,6 +168,11 @@ class VideoParameters(BaseModel):
         if self.negative_prompt is None and "negative_prompt" in self.model_fields_set:
             _dict['negative_prompt'] = None
 
+        # set to None if operation (nullable) is None
+        # and model_fields_set contains the field
+        if self.operation is None and "operation" in self.model_fields_set:
+            _dict['operation'] = None
+
         # set to None if seed (nullable) is None
         # and model_fields_set contains the field
         if self.seed is None and "seed" in self.model_fields_set:
@@ -191,6 +207,7 @@ class VideoParameters(BaseModel):
             "include_last_frame": obj.get("include_last_frame"),
             "motion_intensity": obj.get("motion_intensity"),
             "negative_prompt": obj.get("negative_prompt"),
+            "operation": obj.get("operation"),
             "seed": obj.get("seed"),
             "watermark": obj.get("watermark")
         })

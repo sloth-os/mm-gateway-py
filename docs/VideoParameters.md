@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **include_last_frame** | **bool** |  | [optional] 
 **motion_intensity** | **int** |  | [optional] 
 **negative_prompt** | **str** |  | [optional] 
+**operation** | **str** |  | [optional] 
 **seed** | **int** |  | [optional] 
 **watermark** | **bool** |  | [optional] 
 
