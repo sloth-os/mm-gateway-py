@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,7 +28,7 @@ class Usage(BaseModel):
     Provider-neutral usage fields shared by all three modalities.
     """ # noqa: E501
     cost: Optional[Union[StrictFloat, StrictInt]] = None
-    cost_source: Optional[StrictStr] = None
+    cost_source: Optional[StrictStr] = Field(default=None, description="`provider`: the provider reported the cost; `usage`: what the task reports it made (a video's seconds, and the seconds of input video it read) at the model's list price for its size; `estimate`: the routing estimate.")
     currency: Optional[StrictStr] = None
     duration_seconds: Optional[Union[StrictFloat, StrictInt]] = None
     input_characters: Optional[StrictInt] = None
@@ -46,8 +46,8 @@ class Usage(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['provider', 'estimate']):
-            raise ValueError("must be one of enum values ('provider', 'estimate')")
+        if value not in set(['provider', 'usage', 'estimate']):
+            raise ValueError("must be one of enum values ('provider', 'usage', 'estimate')")
         return value
 
     @field_validator('currency')

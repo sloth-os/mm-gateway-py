@@ -7,7 +7,7 @@ Provider-neutral usage fields shared by all three modalities.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **cost** | **float** |  | [optional] 
-**cost_source** | **str** |  | [optional] 
+**cost_source** | **str** | &#x60;provider&#x60;: the provider reported the cost; &#x60;usage&#x60;: what the task reports it made (a video&#39;s seconds, and the seconds of input video it read) at the model&#39;s list price for its size; &#x60;estimate&#x60;: the routing estimate. | [optional] 
 **currency** | **str** |  | [optional] 
 **duration_seconds** | **float** |  | [optional] 
 **input_characters** | **int** |  | [optional] 
