@@ -6,7 +6,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **description** | **str** |  | [optional] 
+**language** | **str** | ISO 639 language code, optionally with a region (&#x60;en&#x60;, &#x60;en-GB&#x60;). | [optional] 
 **name** | **str** |  | 
+**normalize_volume** | **bool** | Level the sample&#39;s loudness before cloning. | [optional] 
+**preview_text** | **str** | Text the new voice reads once, returned as the voice&#39;s &#x60;preview&#x60; (billed as speech). | [optional] 
 **remove_background_noise** | **bool** |  | [optional] 
 
 ## Example

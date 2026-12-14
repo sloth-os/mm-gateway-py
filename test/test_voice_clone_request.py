@@ -41,6 +41,8 @@ class TestVoiceCloneRequest(unittest.TestCase):
                     recording_uri = '0', ),
                 input = [
                     mmgateway.models.voice_sample_input.VoiceSampleInput(
+                        role = 'sample', 
+                        transcript = 'jUR,rZ#UM/?R,Fp^l6$ARjQJk C>i H\'qT\\{<?\'es#)#iK.YM{Rag2/!KB!k@5oXh.:Ts\";mGL,i&z5[P@M\"lzfB+Y,Twzfu~N^z\"mfqecVU{S0', 
                         type = 'audio', 
                         uri = '0', )
                     ],
@@ -48,7 +50,10 @@ class TestVoiceCloneRequest(unittest.TestCase):
                 model = '',
                 parameters = mmgateway.models.voice_parameters.VoiceParameters(
                     description = '', 
+                    language = 'eio-4aWwWL9-86-DZtaGR-yGFZKk-p4z-a0U0gGb-VjddR-l98FWe-FL9DLWy-Fbsj-7LMde-yl-K0-MG-SM-jsrh-dstl-QUN5-Vd-LPAPqRWM-EqkO-tH-wl-IwkT5yJ-ZfzRn9k-GT', 
                     name = 'jUR,rZ#UM/?R,Fp^l6$ARjQJk C>i H\'qT\\{<?\'es#)#iK.YM{Rag2/!KB!k@5oXh.:Ts\";mGL,i&z5[P@M\"lzfB+Y,Twzfu~N^z\"mfqecVU{S0', 
+                    normalize_volume = True, 
+                    preview_text = 'jUR,rZ#UM/?R,Fp^l6$ARjQJk C>i H\'qT\\{<?\'es#)#iK.YM{Rag2/!KB!k@5oXh.:Ts\";mGL,i&z5[P@M\"lzfB+Y,Twzfu~N^z\"mfqecVU{S0', 
                     remove_background_noise = True, ),
                 routing = mmgateway.models.routing_directive.RoutingDirective(
                     budget = null, 
@@ -65,12 +70,17 @@ class TestVoiceCloneRequest(unittest.TestCase):
                     recording_uri = '0', ),
                 input = [
                     mmgateway.models.voice_sample_input.VoiceSampleInput(
+                        role = 'sample', 
+                        transcript = 'jUR,rZ#UM/?R,Fp^l6$ARjQJk C>i H\'qT\\{<?\'es#)#iK.YM{Rag2/!KB!k@5oXh.:Ts\";mGL,i&z5[P@M\"lzfB+Y,Twzfu~N^z\"mfqecVU{S0', 
                         type = 'audio', 
                         uri = '0', )
                     ],
                 parameters = mmgateway.models.voice_parameters.VoiceParameters(
                     description = '', 
+                    language = 'eio-4aWwWL9-86-DZtaGR-yGFZKk-p4z-a0U0gGb-VjddR-l98FWe-FL9DLWy-Fbsj-7LMde-yl-K0-MG-SM-jsrh-dstl-QUN5-Vd-LPAPqRWM-EqkO-tH-wl-IwkT5yJ-ZfzRn9k-GT', 
                     name = 'jUR,rZ#UM/?R,Fp^l6$ARjQJk C>i H\'qT\\{<?\'es#)#iK.YM{Rag2/!KB!k@5oXh.:Ts\";mGL,i&z5[P@M\"lzfB+Y,Twzfu~N^z\"mfqecVU{S0', 
+                    normalize_volume = True, 
+                    preview_text = 'jUR,rZ#UM/?R,Fp^l6$ARjQJk C>i H\'qT\\{<?\'es#)#iK.YM{Rag2/!KB!k@5oXh.:Ts\";mGL,i&z5[P@M\"lzfB+Y,Twzfu~N^z\"mfqecVU{S0', 
                     remove_background_noise = True, ),
         )
         """

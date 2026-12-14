@@ -29,13 +29,36 @@ class VoiceParameters(BaseModel):
     VoiceParameters
     """ # noqa: E501
     description: Optional[Annotated[str, Field(strict=True, max_length=1000)]] = None
+    language: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="ISO 639 language code, optionally with a region (`en`, `en-GB`).")
     name: Annotated[str, Field(min_length=1, strict=True, max_length=128)]
+    normalize_volume: Optional[StrictBool] = Field(default=None, description="Level the sample's loudness before cloning.")
+    preview_text: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=1000)]] = Field(default=None, description="Text the new voice reads once, returned as the voice's `preview` (billed as speech).")
     remove_background_noise: Optional[StrictBool] = None
-    __properties: ClassVar[List[str]] = ["description", "name", "remove_background_noise"]
+    __properties: ClassVar[List[str]] = ["description", "language", "name", "normalize_volume", "preview_text", "remove_background_noise"]
+
+    @field_validator('language', mode="before")
+    def language_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if isinstance(value, str) and not re.match(r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$", value):
+            raise ValueError(r"must validate the regular expression /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/")
+        return value
 
     @field_validator('name', mode="before")
     def name_validate_regular_expression(cls, value):
         """Validates the regular expression"""
+        if isinstance(value, str) and not re.match(r".*\S.*", value):
+            raise ValueError(r"must validate the regular expression /.*\S.*/")
+        return value
+
+    @field_validator('preview_text', mode="before")
+    def preview_text_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
         if isinstance(value, str) and not re.match(r".*\S.*", value):
             raise ValueError(r"must validate the regular expression /.*\S.*/")
         return value
@@ -84,6 +107,21 @@ class VoiceParameters(BaseModel):
         if self.description is None and "description" in self.model_fields_set:
             _dict['description'] = None
 
+        # set to None if language (nullable) is None
+        # and model_fields_set contains the field
+        if self.language is None and "language" in self.model_fields_set:
+            _dict['language'] = None
+
+        # set to None if normalize_volume (nullable) is None
+        # and model_fields_set contains the field
+        if self.normalize_volume is None and "normalize_volume" in self.model_fields_set:
+            _dict['normalize_volume'] = None
+
+        # set to None if preview_text (nullable) is None
+        # and model_fields_set contains the field
+        if self.preview_text is None and "preview_text" in self.model_fields_set:
+            _dict['preview_text'] = None
+
         # set to None if remove_background_noise (nullable) is None
         # and model_fields_set contains the field
         if self.remove_background_noise is None and "remove_background_noise" in self.model_fields_set:
@@ -102,7 +140,10 @@ class VoiceParameters(BaseModel):
 
         _obj = cls.model_validate({
             "description": obj.get("description"),
+            "language": obj.get("language"),
             "name": obj.get("name"),
+            "normalize_volume": obj.get("normalize_volume"),
+            "preview_text": obj.get("preview_text"),
             "remove_background_noise": obj.get("remove_background_noise")
         })
         return _obj

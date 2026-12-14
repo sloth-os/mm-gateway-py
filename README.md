@@ -97,10 +97,12 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *AudioApi* | [**create_audio**](docs/AudioApi.md#create_audio) | **POST** /v1/audio | Create a speech task
 *AudioApi* | [**create_voice**](docs/AudioApi.md#create_voice) | **POST** /v1/voices | Clone a reusable voice
+*AudioApi* | [**create_voice_design**](docs/AudioApi.md#create_voice_design) | **POST** /v1/voices/designs | Design a reusable voice from a description
 *AudioApi* | [**estimate_audio**](docs/AudioApi.md#estimate_audio) | **POST** /v1/audio/estimate | Estimate a speech request
 *AudioApi* | [**estimate_voice**](docs/AudioApi.md#estimate_voice) | **POST** /v1/voices/estimate | Estimate voice cloning
+*AudioApi* | [**estimate_voice_design**](docs/AudioApi.md#estimate_voice_design) | **POST** /v1/voices/designs/estimate | Estimate voice design
 *AudioApi* | [**get_audio**](docs/AudioApi.md#get_audio) | **GET** /v1/audio/{audio_id} | Retrieve a speech task
-*AudioApi* | [**get_voice**](docs/AudioApi.md#get_voice) | **GET** /v1/voices/{voice_id} | Retrieve a voice or clone task
+*AudioApi* | [**get_voice**](docs/AudioApi.md#get_voice) | **GET** /v1/voices/{voice_id} | Retrieve a voice, or its clone or design task
 *AudioApi* | [**list_voices**](docs/AudioApi.md#list_voices) | **GET** /v1/voices | List usable voice presets and owned clones
 *ImagesApi* | [**create_image**](docs/ImagesApi.md#create_image) | **POST** /v1/images | Create an image task
 *ImagesApi* | [**estimate_image**](docs/ImagesApi.md#estimate_image) | **POST** /v1/images/estimate | Estimate an image request
@@ -226,6 +228,8 @@ Class | Method | HTTP request | Description
  - [VideoTaskResponse](docs/VideoTaskResponse.md)
  - [VoiceCloneRequest](docs/VoiceCloneRequest.md)
  - [VoiceConsent](docs/VoiceConsent.md)
+ - [VoiceDesignParameters](docs/VoiceDesignParameters.md)
+ - [VoiceDesignRequest](docs/VoiceDesignRequest.md)
  - [VoiceListResponse](docs/VoiceListResponse.md)
  - [VoiceParameters](docs/VoiceParameters.md)
  - [VoiceResponse](docs/VoiceResponse.md)

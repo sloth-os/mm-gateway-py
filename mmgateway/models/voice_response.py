@@ -18,8 +18,9 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from mmgateway.models.audio_output import AudioOutput
 from mmgateway.models.resource_links import ResourceLinks
 from mmgateway.models.routing_info import RoutingInfo
 from mmgateway.models.task_error import TaskError
@@ -42,12 +43,13 @@ class VoiceResponse(BaseModel):
     model: Optional[StrictStr] = None
     name: StrictStr
     object: Optional[StrictStr] = 'voice'
+    preview: Optional[AudioOutput] = Field(default=None, description="A short sample of the new voice, when its provider returns one (omitted from lists).")
     routing: Optional[RoutingInfo] = None
     status: StrictStr
     usage: Optional[Usage] = None
     verification_required: Optional[StrictBool] = False
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["completed_at", "created_at", "error", "id", "kind", "links", "metadata", "model", "name", "object", "routing", "status", "usage", "verification_required"]
+    __properties: ClassVar[List[str]] = ["completed_at", "created_at", "error", "id", "kind", "links", "metadata", "model", "name", "object", "preview", "routing", "status", "usage", "verification_required"]
 
     @field_validator('kind')
     def kind_validate_enum(cls, value):
@@ -55,8 +57,8 @@ class VoiceResponse(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['preset', 'cloned']):
-            raise ValueError("must be one of enum values ('preset', 'cloned')")
+        if value not in set(['preset', 'cloned', 'designed']):
+            raise ValueError("must be one of enum values ('preset', 'cloned', 'designed')")
         return value
 
     @field_validator('object')
@@ -123,6 +125,9 @@ class VoiceResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of links
         if self.links:
             _dict['links'] = self.links.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of preview
+        if self.preview:
+            _dict['preview'] = self.preview.to_dict()
         # override the default output from pydantic by calling `to_dict()` of routing
         if self.routing:
             _dict['routing'] = self.routing.to_dict()
@@ -153,6 +158,11 @@ class VoiceResponse(BaseModel):
         # and model_fields_set contains the field
         if self.model is None and "model" in self.model_fields_set:
             _dict['model'] = None
+
+        # set to None if preview (nullable) is None
+        # and model_fields_set contains the field
+        if self.preview is None and "preview" in self.model_fields_set:
+            _dict['preview'] = None
 
         # set to None if routing (nullable) is None
         # and model_fields_set contains the field
@@ -186,6 +196,7 @@ class VoiceResponse(BaseModel):
             "model": obj.get("model"),
             "name": obj.get("name"),
             "object": obj.get("object") if obj.get("object") is not None else 'voice',
+            "preview": AudioOutput.from_dict(obj["preview"]) if obj.get("preview") is not None else None,
             "routing": RoutingInfo.from_dict(obj["routing"]) if obj.get("routing") is not None else None,
             "status": obj.get("status"),
             "usage": Usage.from_dict(obj["usage"]) if obj.get("usage") is not None else None,

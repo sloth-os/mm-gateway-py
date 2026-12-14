@@ -40,6 +40,13 @@ class TestAudioApi(unittest.TestCase):
         """
         pass
 
+    def test_create_voice_design(self) -> None:
+        """Test case for create_voice_design
+
+        Design a reusable voice from a description
+        """
+        pass
+
     def test_estimate_audio(self) -> None:
         """Test case for estimate_audio
 
@@ -54,6 +61,13 @@ class TestAudioApi(unittest.TestCase):
         """
         pass
 
+    def test_estimate_voice_design(self) -> None:
+        """Test case for estimate_voice_design
+
+        Estimate voice design
+        """
+        pass
+
     def test_get_audio(self) -> None:
         """Test case for get_audio
 
@@ -64,7 +78,7 @@ class TestAudioApi(unittest.TestCase):
     def test_get_voice(self) -> None:
         """Test case for get_voice
 
-        Retrieve a voice or clone task
+        Retrieve a voice, or its clone or design task
         """
         pass
 

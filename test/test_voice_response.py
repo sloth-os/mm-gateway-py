@@ -45,6 +45,7 @@ class TestVoiceResponse(unittest.TestCase):
                 model = '',
                 name = '',
                 object = 'voice',
+                preview = { },
                 routing = { },
                 status = 'pending',
                 usage = { },

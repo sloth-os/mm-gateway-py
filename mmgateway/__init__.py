@@ -114,6 +114,8 @@ __all__ = [
     "VideoTaskResponse",
     "VoiceCloneRequest",
     "VoiceConsent",
+    "VoiceDesignParameters",
+    "VoiceDesignRequest",
     "VoiceListResponse",
     "VoiceParameters",
     "VoiceResponse",
@@ -221,6 +223,8 @@ from mmgateway.models.video_request import VideoRequest as VideoRequest
 from mmgateway.models.video_task_response import VideoTaskResponse as VideoTaskResponse
 from mmgateway.models.voice_clone_request import VoiceCloneRequest as VoiceCloneRequest
 from mmgateway.models.voice_consent import VoiceConsent as VoiceConsent
+from mmgateway.models.voice_design_parameters import VoiceDesignParameters as VoiceDesignParameters
+from mmgateway.models.voice_design_request import VoiceDesignRequest as VoiceDesignRequest
 from mmgateway.models.voice_list_response import VoiceListResponse as VoiceListResponse
 from mmgateway.models.voice_parameters import VoiceParameters as VoiceParameters
 from mmgateway.models.voice_response import VoiceResponse as VoiceResponse

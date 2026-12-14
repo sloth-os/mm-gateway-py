@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **model** | **str** |  | [optional] 
 **name** | **str** |  | 
 **object** | **str** |  | [optional] [default to 'voice']
+**preview** | [**AudioOutput**](AudioOutput.md) | A short sample of the new voice, when its provider returns one (omitted from lists). | [optional] 
 **routing** | [**RoutingInfo**](RoutingInfo.md) |  | [optional] 
 **status** | **str** |  | 
 **usage** | [**Usage**](Usage.md) |  | [optional] 

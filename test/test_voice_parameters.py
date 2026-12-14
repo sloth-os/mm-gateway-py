@@ -36,7 +36,10 @@ class TestVoiceParameters(unittest.TestCase):
         if include_optional:
             return VoiceParameters(
                 description = '',
+                language = 'eio-4aWwWL9-86-DZtaGR-yGFZKk-p4z-a0U0gGb-VjddR-l98FWe-FL9DLWy-Fbsj-7LMde-yl-K0-MG-SM-jsrh-dstl-QUN5-Vd-LPAPqRWM-EqkO-tH-wl-IwkT5yJ-ZfzRn9k-GT',
                 name = 'jUR,rZ#UM/?R,Fp^l6$ARjQJk C>i H\'qT\\{<?\'es#)#iK.YM{Rag2/!KB!k@5oXh.:Ts\";mGL,i&z5[P@M\"lzfB+Y,Twzfu~N^z\"mfqecVU{S0',
+                normalize_volume = True,
+                preview_text = 'jUR,rZ#UM/?R,Fp^l6$ARjQJk C>i H\'qT\\{<?\'es#)#iK.YM{Rag2/!KB!k@5oXh.:Ts\";mGL,i&z5[P@M\"lzfB+Y,Twzfu~N^z\"mfqecVU{S0',
                 remove_background_noise = True
             )
         else:

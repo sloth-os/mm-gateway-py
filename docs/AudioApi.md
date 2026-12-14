@@ -6,10 +6,12 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create_audio**](AudioApi.md#create_audio) | **POST** /v1/audio | Create a speech task
 [**create_voice**](AudioApi.md#create_voice) | **POST** /v1/voices | Clone a reusable voice
+[**create_voice_design**](AudioApi.md#create_voice_design) | **POST** /v1/voices/designs | Design a reusable voice from a description
 [**estimate_audio**](AudioApi.md#estimate_audio) | **POST** /v1/audio/estimate | Estimate a speech request
 [**estimate_voice**](AudioApi.md#estimate_voice) | **POST** /v1/voices/estimate | Estimate voice cloning
+[**estimate_voice_design**](AudioApi.md#estimate_voice_design) | **POST** /v1/voices/designs/estimate | Estimate voice design
 [**get_audio**](AudioApi.md#get_audio) | **GET** /v1/audio/{audio_id} | Retrieve a speech task
-[**get_voice**](AudioApi.md#get_voice) | **GET** /v1/voices/{voice_id} | Retrieve a voice or clone task
+[**get_voice**](AudioApi.md#get_voice) | **GET** /v1/voices/{voice_id} | Retrieve a voice, or its clone or design task
 [**list_voices**](AudioApi.md#list_voices) | **GET** /v1/voices | List usable voice presets and owned clones
 
 
@@ -177,6 +179,94 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **202** | Voice cloning accepted. |  * ETag - Version identifier for conditional polling. <br>  * Idempotency-Replayed - true when the response replays an earlier create request. <br>  * Link - Canonical task URL with rel&#x3D;\&quot;self\&quot;. <br>  * Location - Canonical URL of the created task resource. <br>  * Retry-After - Suggested number of seconds before polling again. <br>  |
+**400** | Invalid request (invalid_request_error / unsupported_feature). |  -  |
+**401** | Missing or unknown API key (unauthorized). |  -  |
+**403** | Key not allowed to perform the request (forbidden). |  -  |
+**404** | Model or task not found. |  -  |
+**409** | Idempotency key conflicts with an earlier request. |  -  |
+**422** | Validation Error |  -  |
+**502** | Generation service returned an error. |  -  |
+**503** | No usable generation service is configured. |  -  |
+**504** | Generation service timed out. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **create_voice_design**
+> VoiceResponse create_voice_design(voice_design_request, idempotency_key=idempotency_key)
+
+Design a reusable voice from a description
+
+### Example
+
+* Bearer (API key) Authentication (BearerAuth):
+
+```python
+import mmgateway
+from mmgateway.models.voice_design_request import VoiceDesignRequest
+from mmgateway.models.voice_response import VoiceResponse
+from mmgateway.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mmgateway.Configuration(
+    host = "http://localhost"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (API key): BearerAuth
+configuration = mmgateway.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with mmgateway.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mmgateway.AudioApi(api_client)
+    voice_design_request = mmgateway.VoiceDesignRequest() # VoiceDesignRequest | 
+    idempotency_key = 'idempotency_key_example' # str | Client-generated key used to safely retry this create request. Reuse with a different body returns 409. (optional)
+
+    try:
+        # Design a reusable voice from a description
+        api_response = api_instance.create_voice_design(voice_design_request, idempotency_key=idempotency_key)
+        print("The response of AudioApi->create_voice_design:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AudioApi->create_voice_design: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **voice_design_request** | [**VoiceDesignRequest**](VoiceDesignRequest.md)|  | 
+ **idempotency_key** | **str**| Client-generated key used to safely retry this create request. Reuse with a different body returns 409. | [optional] 
+
+### Return type
+
+[**VoiceResponse**](VoiceResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Voice design accepted. |  * ETag - Version identifier for conditional polling. <br>  * Idempotency-Replayed - true when the response replays an earlier create request. <br>  * Link - Canonical task URL with rel&#x3D;\&quot;self\&quot;. <br>  * Location - Canonical URL of the created task resource. <br>  * Retry-After - Suggested number of seconds before polling again. <br>  |
 **400** | Invalid request (invalid_request_error / unsupported_feature). |  -  |
 **401** | Missing or unknown API key (unauthorized). |  -  |
 **403** | Key not allowed to perform the request (forbidden). |  -  |
@@ -359,6 +449,91 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **estimate_voice_design**
+> EstimateResponse estimate_voice_design(voice_design_request)
+
+Estimate voice design
+
+### Example
+
+* Bearer (API key) Authentication (BearerAuth):
+
+```python
+import mmgateway
+from mmgateway.models.estimate_response import EstimateResponse
+from mmgateway.models.voice_design_request import VoiceDesignRequest
+from mmgateway.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mmgateway.Configuration(
+    host = "http://localhost"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (API key): BearerAuth
+configuration = mmgateway.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with mmgateway.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mmgateway.AudioApi(api_client)
+    voice_design_request = mmgateway.VoiceDesignRequest() # VoiceDesignRequest | 
+
+    try:
+        # Estimate voice design
+        api_response = api_instance.estimate_voice_design(voice_design_request)
+        print("The response of AudioApi->estimate_voice_design:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AudioApi->estimate_voice_design: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **voice_design_request** | [**VoiceDesignRequest**](VoiceDesignRequest.md)|  | 
+
+### Return type
+
+[**EstimateResponse**](EstimateResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | How auto mode would route the request, and its estimated cost. |  -  |
+**400** | Invalid request (invalid_request_error / unsupported_feature). |  -  |
+**401** | Missing or unknown API key (unauthorized). |  -  |
+**403** | Key not allowed to perform the request (forbidden). |  -  |
+**404** | Model or task not found. |  -  |
+**422** | Validation Error |  -  |
+**502** | Generation service returned an error. |  -  |
+**503** | No usable generation service is configured. |  -  |
+**504** | Generation service timed out. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **get_audio**
 > AudioTaskResponse get_audio(audio_id, if_none_match=if_none_match)
 
@@ -449,7 +624,7 @@ Name | Type | Description  | Notes
 # **get_voice**
 > VoiceResponse get_voice(voice_id, if_none_match=if_none_match)
 
-Retrieve a voice or clone task
+Retrieve a voice, or its clone or design task
 
 ### Example
 
@@ -485,7 +660,7 @@ with mmgateway.ApiClient(configuration) as api_client:
     if_none_match = 'if_none_match_example' # str | Previously returned ETag; unchanged resources return 304. (optional)
 
     try:
-        # Retrieve a voice or clone task
+        # Retrieve a voice, or its clone or design task
         api_response = api_instance.get_voice(voice_id, if_none_match=if_none_match)
         print("The response of AudioApi->get_voice:\n")
         pprint(api_response)

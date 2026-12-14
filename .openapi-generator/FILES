@@ -91,6 +91,8 @@ docs/VideoTaskResponse.md
 docs/VideosApi.md
 docs/VoiceCloneRequest.md
 docs/VoiceConsent.md
+docs/VoiceDesignParameters.md
+docs/VoiceDesignRequest.md
 docs/VoiceListResponse.md
 docs/VoiceParameters.md
 docs/VoiceResponse.md
@@ -190,6 +192,8 @@ mmgateway/models/video_request.py
 mmgateway/models/video_task_response.py
 mmgateway/models/voice_clone_request.py
 mmgateway/models/voice_consent.py
+mmgateway/models/voice_design_parameters.py
+mmgateway/models/voice_design_request.py
 mmgateway/models/voice_list_response.py
 mmgateway/models/voice_parameters.py
 mmgateway/models/voice_response.py
@@ -289,6 +293,8 @@ test/test_video_task_response.py
 test/test_videos_api.py
 test/test_voice_clone_request.py
 test/test_voice_consent.py
+test/test_voice_design_parameters.py
+test/test_voice_design_request.py
 test/test_voice_list_response.py
 test/test_voice_parameters.py
 test/test_voice_response.py

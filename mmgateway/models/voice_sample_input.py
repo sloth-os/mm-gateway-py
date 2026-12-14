@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,9 +28,31 @@ class VoiceSampleInput(BaseModel):
     """
     VoiceSampleInput
     """ # noqa: E501
+    role: Optional[StrictStr] = Field(default='sample', description="`sample`: a recording of the speaker to clone. `prompt`: one short extra clip of the same speaker, with its `transcript`, that steers similarity and stability (MiniMax: under 8 s).")
+    transcript: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=1000)]] = Field(default=None, description="What the clip says. On a `sample`, providers that check it (MiniMax: up to 200 characters) reject a recording whose speech does not match; a `prompt` clip requires it.")
     type: StrictStr
     uri: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Absolute media URI. Inline media uses a base64 data URI.")
-    __properties: ClassVar[List[str]] = ["type", "uri"]
+    __properties: ClassVar[List[str]] = ["role", "transcript", "type", "uri"]
+
+    @field_validator('role')
+    def role_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['sample', 'prompt']):
+            raise ValueError("must be one of enum values ('sample', 'prompt')")
+        return value
+
+    @field_validator('transcript', mode="before")
+    def transcript_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if isinstance(value, str) and not re.match(r".*\S.*", value):
+            raise ValueError(r"must validate the regular expression /.*\S.*/")
+        return value
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -78,6 +100,11 @@ class VoiceSampleInput(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if transcript (nullable) is None
+        # and model_fields_set contains the field
+        if self.transcript is None and "transcript" in self.model_fields_set:
+            _dict['transcript'] = None
+
         return _dict
 
     @classmethod
@@ -90,6 +117,8 @@ class VoiceSampleInput(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "role": obj.get("role") if obj.get("role") is not None else 'sample',
+            "transcript": obj.get("transcript"),
             "type": obj.get("type"),
             "uri": obj.get("uri")
         })

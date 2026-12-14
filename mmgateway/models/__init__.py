@@ -92,6 +92,8 @@ from mmgateway.models.video_request import VideoRequest
 from mmgateway.models.video_task_response import VideoTaskResponse
 from mmgateway.models.voice_clone_request import VoiceCloneRequest
 from mmgateway.models.voice_consent import VoiceConsent
+from mmgateway.models.voice_design_parameters import VoiceDesignParameters
+from mmgateway.models.voice_design_request import VoiceDesignRequest
 from mmgateway.models.voice_list_response import VoiceListResponse
 from mmgateway.models.voice_parameters import VoiceParameters
 from mmgateway.models.voice_response import VoiceResponse
