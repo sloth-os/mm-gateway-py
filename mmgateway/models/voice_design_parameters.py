@@ -30,7 +30,7 @@ class VoiceDesignParameters(BaseModel):
     """ # noqa: E501
     language: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="ISO 639 language code, optionally with a region (`en`, `en-GB`).")
     name: Annotated[str, Field(min_length=1, strict=True, max_length=128)]
-    preview_text: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=1000)]] = Field(default=None, description="What the designed voice reads in its preview. MiniMax (up to 500 characters) and DashScope (15-200) require it, ElevenLabs takes 100-1,000 or writes its own, and Gemini writes its own and accepts none.")
+    preview_text: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=1000)]] = Field(default=None, description="What the designed voice reads in its preview. MiniMax (up to 500 characters) and DashScope (15-200) require it, ElevenLabs takes 100-1,000 and Fish Audio up to 150 or writes its own, and Gemini writes its own and accepts none.")
     __properties: ClassVar[List[str]] = ["language", "name", "preview_text"]
 
     @field_validator('language', mode="before")
