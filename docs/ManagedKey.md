@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **default_image_tag** | **str** |  | [optional] 
 **default_music_backend** | **str** |  | [optional] 
 **default_music_tag** | **str** |  | [optional] 
+**default_transcription_backend** | **str** |  | [optional] 
+**default_transcription_tag** | **str** |  | [optional] 
 **default_video_backend** | **str** |  | [optional] 
 **default_video_tag** | **str** |  | [optional] 
 **deny_tags** | **List[str]** |  | [optional] 

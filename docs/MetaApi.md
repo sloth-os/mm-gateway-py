@@ -176,7 +176,7 @@ configuration = mmgateway.Configuration(
 with mmgateway.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mmgateway.MetaApi(api_client)
-    modality = 'modality_example' # str | Filter models by output modality. (optional)
+    modality = 'modality_example' # str | Filter models by modality (what the model makes; `transcription`: transcripts). (optional)
     authorization = 'authorization_example' # str | Bearer token: \"Bearer <api-key>\". (optional)
     x_request_id = 'x_request_id_example' # str | Client-supplied request id (echoed back). (optional)
     if_none_match = 'if_none_match_example' # str | Previously returned ETag; unchanged resources return 304. (optional)
@@ -197,7 +197,7 @@ with mmgateway.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **modality** | **str**| Filter models by output modality. | [optional] 
+ **modality** | **str**| Filter models by modality (what the model makes; &#x60;transcription&#x60;: transcripts). | [optional] 
  **authorization** | **str**| Bearer token: \&quot;Bearer &lt;api-key&gt;\&quot;. | [optional] 
  **x_request_id** | **str**| Client-supplied request id (echoed back). | [optional] 
  **if_none_match** | **str**| Previously returned ETag; unchanged resources return 304. | [optional] 
@@ -267,7 +267,7 @@ configuration = mmgateway.Configuration(
 with mmgateway.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mmgateway.MetaApi(api_client)
-    modality = 'modality_example' # str | Filter models by output modality. (optional)
+    modality = 'modality_example' # str | Filter models by modality (what the model makes; `transcription`: transcripts). (optional)
     authorization = 'authorization_example' # str | Bearer token: \"Bearer <api-key>\". (optional)
     x_request_id = 'x_request_id_example' # str | Client-supplied request id (echoed back). (optional)
     if_none_match = 'if_none_match_example' # str | Previously returned ETag; unchanged resources return 304. (optional)
@@ -288,7 +288,7 @@ with mmgateway.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **modality** | **str**| Filter models by output modality. | [optional] 
+ **modality** | **str**| Filter models by modality (what the model makes; &#x60;transcription&#x60;: transcripts). | [optional] 
  **authorization** | **str**| Bearer token: \&quot;Bearer &lt;api-key&gt;\&quot;. | [optional] 
  **x_request_id** | **str**| Client-supplied request id (echoed back). | [optional] 
  **if_none_match** | **str**| Previously returned ETag; unchanged resources return 304. | [optional] 
