@@ -43,6 +43,7 @@ class TestAudioParameters(unittest.TestCase):
                 sample_rate_hz = 8000.0,
                 seed = 0.0,
                 speed = 0.25,
+                timestamps = 'word',
                 voice = 'default'
             )
         else:

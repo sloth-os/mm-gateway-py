@@ -101,6 +101,7 @@ __all__ = [
     "RoutingDirective",
     "RoutingInfo",
     "SelectionHealth",
+    "SpokenWord",
     "TaskError",
     "TextInput",
     "TranscriptSegment",
@@ -218,6 +219,7 @@ from mmgateway.models.routing_adjustment import RoutingAdjustment as RoutingAdju
 from mmgateway.models.routing_directive import RoutingDirective as RoutingDirective
 from mmgateway.models.routing_info import RoutingInfo as RoutingInfo
 from mmgateway.models.selection_health import SelectionHealth as SelectionHealth
+from mmgateway.models.spoken_word import SpokenWord as SpokenWord
 from mmgateway.models.task_error import TaskError as TaskError
 from mmgateway.models.text_input import TextInput as TextInput
 from mmgateway.models.transcript_segment import TranscriptSegment as TranscriptSegment

@@ -36,8 +36,9 @@ class AudioParameters(BaseModel):
     sample_rate_hz: Optional[Annotated[int, Field(le=48000, strict=True, ge=8000)]] = None
     seed: Optional[Annotated[int, Field(le=4294967295, strict=True, ge=0)]] = None
     speed: Optional[Union[Annotated[float, Field(le=4.0, strict=True, ge=0.25)], Annotated[int, Field(le=4, strict=True, ge=1)]]] = None
+    timestamps: Optional[StrictStr] = Field(default=None, description="`word`: the output says when each word is spoken (`outputs[].words`). Only models with `supports_word_timestamps` take it.")
     voice: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=128)]] = Field(default='default', description="A gateway voice id from GET /v1/voices.")
-    __properties: ClassVar[List[str]] = ["bitrate_kbps", "delivery", "file_format", "instructions", "language", "sample_rate_hz", "seed", "speed", "voice"]
+    __properties: ClassVar[List[str]] = ["bitrate_kbps", "delivery", "file_format", "instructions", "language", "sample_rate_hz", "seed", "speed", "timestamps", "voice"]
 
     @field_validator('delivery')
     def delivery_validate_enum(cls, value):
@@ -67,6 +68,16 @@ class AudioParameters(BaseModel):
 
         if isinstance(value, str) and not re.match(r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$", value):
             raise ValueError(r"must validate the regular expression /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/")
+        return value
+
+    @field_validator('timestamps')
+    def timestamps_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['word']):
+            raise ValueError("must be one of enum values ('word')")
         return value
 
     @field_validator('voice', mode="before")
@@ -158,6 +169,11 @@ class AudioParameters(BaseModel):
         if self.speed is None and "speed" in self.model_fields_set:
             _dict['speed'] = None
 
+        # set to None if timestamps (nullable) is None
+        # and model_fields_set contains the field
+        if self.timestamps is None and "timestamps" in self.model_fields_set:
+            _dict['timestamps'] = None
+
         return _dict
 
     @classmethod
@@ -178,6 +194,7 @@ class AudioParameters(BaseModel):
             "sample_rate_hz": obj.get("sample_rate_hz"),
             "seed": obj.get("seed"),
             "speed": obj.get("speed"),
+            "timestamps": obj.get("timestamps"),
             "voice": obj.get("voice") if obj.get("voice") is not None else 'default'
         })
         return _obj

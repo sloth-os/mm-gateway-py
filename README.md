@@ -217,6 +217,7 @@ Class | Method | HTTP request | Description
  - [RoutingDirective](docs/RoutingDirective.md)
  - [RoutingInfo](docs/RoutingInfo.md)
  - [SelectionHealth](docs/SelectionHealth.md)
+ - [SpokenWord](docs/SpokenWord.md)
  - [TaskError](docs/TaskError.md)
  - [TextInput](docs/TextInput.md)
  - [TranscriptSegment](docs/TranscriptSegment.md)

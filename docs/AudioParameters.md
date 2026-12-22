@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **sample_rate_hz** | **int** |  | [optional] 
 **seed** | **int** |  | [optional] 
 **speed** | **float** |  | [optional] 
+**timestamps** | **str** | &#x60;word&#x60;: the output says when each word is spoken (&#x60;outputs[].words&#x60;). Only models with &#x60;supports_word_timestamps&#x60; take it. | [optional] 
 **voice** | **str** | A gateway voice id from GET /v1/voices. | [optional] [default to 'default']
 
 ## Example

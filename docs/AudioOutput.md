@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **mime_type** | **str** |  | [optional] 
 **sample_rate_hz** | **int** |  | [optional] 
 **uri** | **str** | Absolute media URI. Inline media uses a base64 data URI. | 
+**words** | [**List[SpokenWord]**](SpokenWord.md) | With &#x60;timestamps: word&#x60;: each word, timed from the start of the audio. Absent when the provider returned no usable timings. | [optional] 
 
 ## Example
 

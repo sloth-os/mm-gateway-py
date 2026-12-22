@@ -78,6 +78,7 @@ from mmgateway.models.routing_adjustment import RoutingAdjustment
 from mmgateway.models.routing_directive import RoutingDirective
 from mmgateway.models.routing_info import RoutingInfo
 from mmgateway.models.selection_health import SelectionHealth
+from mmgateway.models.spoken_word import SpokenWord
 from mmgateway.models.task_error import TaskError
 from mmgateway.models.text_input import TextInput
 from mmgateway.models.transcript_segment import TranscriptSegment

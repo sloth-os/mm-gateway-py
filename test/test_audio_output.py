@@ -39,7 +39,10 @@ class TestAudioOutput(unittest.TestCase):
                 duration_seconds = 1.337,
                 mime_type = '',
                 sample_rate_hz = 56,
-                uri = '0'
+                uri = '0',
+                words = [
+                    { }
+                    ]
             )
         else:
             return AudioOutput(

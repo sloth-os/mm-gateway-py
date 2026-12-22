@@ -75,6 +75,7 @@ docs/RoutingAdjustment.md
 docs/RoutingDirective.md
 docs/RoutingInfo.md
 docs/SelectionHealth.md
+docs/SpokenWord.md
 docs/TaskError.md
 docs/TextInput.md
 docs/TranscriptSegment.md
@@ -187,6 +188,7 @@ mmgateway/models/routing_adjustment.py
 mmgateway/models/routing_directive.py
 mmgateway/models/routing_info.py
 mmgateway/models/selection_health.py
+mmgateway/models/spoken_word.py
 mmgateway/models/task_error.py
 mmgateway/models/text_input.py
 mmgateway/models/transcript_segment.py
@@ -293,6 +295,7 @@ test/test_routing_adjustment.py
 test/test_routing_directive.py
 test/test_routing_info.py
 test/test_selection_health.py
+test/test_spoken_word.py
 test/test_task_error.py
 test/test_text_input.py
 test/test_transcript_segment.py

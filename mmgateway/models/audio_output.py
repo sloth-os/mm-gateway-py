@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from mmgateway.models.spoken_word import SpokenWord
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,8 +34,9 @@ class AudioOutput(BaseModel):
     mime_type: Optional[StrictStr] = None
     sample_rate_hz: Optional[StrictInt] = None
     uri: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Absolute media URI. Inline media uses a base64 data URI.")
+    words: Optional[List[SpokenWord]] = Field(default=None, description="With `timestamps: word`: each word, timed from the start of the audio. Absent when the provider returned no usable timings.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["channels", "duration_seconds", "mime_type", "sample_rate_hz", "uri"]
+    __properties: ClassVar[List[str]] = ["channels", "duration_seconds", "mime_type", "sample_rate_hz", "uri", "words"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -77,6 +79,13 @@ class AudioOutput(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in words (list)
+        _items = []
+        if self.words:
+            for _item_words in self.words:
+                if _item_words:
+                    _items.append(_item_words.to_dict())
+            _dict['words'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -102,6 +111,11 @@ class AudioOutput(BaseModel):
         if self.sample_rate_hz is None and "sample_rate_hz" in self.model_fields_set:
             _dict['sample_rate_hz'] = None
 
+        # set to None if words (nullable) is None
+        # and model_fields_set contains the field
+        if self.words is None and "words" in self.model_fields_set:
+            _dict['words'] = None
+
         return _dict
 
     @classmethod
@@ -118,7 +132,8 @@ class AudioOutput(BaseModel):
             "duration_seconds": obj.get("duration_seconds"),
             "mime_type": obj.get("mime_type"),
             "sample_rate_hz": obj.get("sample_rate_hz"),
-            "uri": obj.get("uri")
+            "uri": obj.get("uri"),
+            "words": [SpokenWord.from_dict(_item) for _item in obj["words"]] if obj.get("words") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
