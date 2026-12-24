@@ -57,6 +57,20 @@ class TestManagementMetrics(unittest.TestCase):
                         name = '', 
                         sum = 1.337, )
                     ],
+                resources = [
+                    mmgateway.models.resource_metrics.ResourceMetrics(
+                        failed = 56, 
+                        in_flight = 56, 
+                        kind = 'key', 
+                        last_seen = 1.337, 
+                        mean_duration_s = 1.337, 
+                        name = '', 
+                        parent = '', 
+                        rejected = 56, 
+                        requests = 56, 
+                        spent_usd = 1.337, 
+                        succeeded = 56, )
+                    ],
                 selection = [
                     mmgateway.models.selection_health.SelectionHealth(
                         account = '', 
@@ -93,6 +107,20 @@ class TestManagementMetrics(unittest.TestCase):
                         min = 1.337, 
                         name = '', 
                         sum = 1.337, )
+                    ],
+                resources = [
+                    mmgateway.models.resource_metrics.ResourceMetrics(
+                        failed = 56, 
+                        in_flight = 56, 
+                        kind = 'key', 
+                        last_seen = 1.337, 
+                        mean_duration_s = 1.337, 
+                        name = '', 
+                        parent = '', 
+                        rejected = 56, 
+                        requests = 56, 
+                        spent_usd = 1.337, 
+                        succeeded = 56, )
                     ],
                 selection = [
                     mmgateway.models.selection_health.SelectionHealth(

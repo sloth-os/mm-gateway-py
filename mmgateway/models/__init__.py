@@ -73,7 +73,9 @@ from mmgateway.models.plugin_store import PluginStore
 from mmgateway.models.problem_detail import ProblemDetail
 from mmgateway.models.proxy_account import ProxyAccount
 from mmgateway.models.proxy_runtime import ProxyRuntime
+from mmgateway.models.request_usage import RequestUsage
 from mmgateway.models.resource_links import ResourceLinks
+from mmgateway.models.resource_metrics import ResourceMetrics
 from mmgateway.models.routing_adjustment import RoutingAdjustment
 from mmgateway.models.routing_directive import RoutingDirective
 from mmgateway.models.routing_info import RoutingInfo

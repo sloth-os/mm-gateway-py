@@ -76,6 +76,7 @@ class TestManagementStatus(unittest.TestCase):
                     'key' : 56
                     },
                 uptime_seconds = 1.337,
+                usage_persistent = True,
                 version = ''
             )
         else:
@@ -120,6 +121,7 @@ class TestManagementStatus(unittest.TestCase):
                     'key' : 56
                     },
                 uptime_seconds = 1.337,
+                usage_persistent = True,
                 version = '',
         )
         """

@@ -1,17 +1,21 @@
 # UsageResponse
 
-Spend, reservations and budgets of the authenticated key.
+Period and lifetime spend, reservations and request quotas of the authenticated key.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **currency** | **str** |  | [optional] [default to 'USD']
+**expired** | **bool** |  | [optional] [default to False]
+**expires_at** | **datetime** | The key&#39;s expiry time in UTC, when configured. | [optional] 
 **key** | [**BudgetState**](BudgetState.md) |  | 
 **models** | [**List[ModelSpend]**](ModelSpend.md) |  | [optional] 
 **object** | **str** |  | [optional] [default to 'usage']
 **period** | [**UsagePeriod**](UsagePeriod.md) |  | 
+**requests** | [**RequestUsage**](RequestUsage.md) |  | 
 **scopes** | [**List[BudgetState]**](BudgetState.md) |  | [optional] 
+**total** | [**BudgetState**](BudgetState.md) |  | 
 
 ## Example
 

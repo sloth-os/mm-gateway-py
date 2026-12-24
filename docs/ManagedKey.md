@@ -20,9 +20,13 @@ Name | Type | Description | Notes
 **default_video_tag** | **str** |  | [optional] 
 **deny_tags** | **List[str]** |  | [optional] 
 **enabled** | **bool** |  | [optional] [default to True]
+**expires_at** | **datetime** | Reject new requests at or after this timestamp. Include Z or a UTC offset. | [optional] 
 **extra** | **Dict[str, object]** |  | [optional] 
 **id** | **str** |  | 
 **key** | **str** |  | 
+**rate_limit_rpm** | **int** | Maximum requests in a rolling 60-second window. | [optional] 
+**total_cost_limit_usd** | **float** | Lifetime generation spend cap, including reservations. | [optional] 
+**total_request_limit** | **int** | Lifetime number of generation and proxy requests. | [optional] 
 
 ## Example
 

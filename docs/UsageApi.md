@@ -4,13 +4,13 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**get_usage**](UsageApi.md#get_usage) | **GET** /v1/usage | Spend and budgets of the authenticated key
+[**get_usage**](UsageApi.md#get_usage) | **GET** /v1/usage | Spend and request quotas of the authenticated key
 
 
 # **get_usage**
 > UsageResponse get_usage(scope=scope)
 
-Spend and budgets of the authenticated key
+Spend and request quotas of the authenticated key
 
 ### Example
 
@@ -45,7 +45,7 @@ with mmgateway.ApiClient(configuration) as api_client:
     scope = 'scope_example' # str | Report only this budget scope. (optional)
 
     try:
-        # Spend and budgets of the authenticated key
+        # Spend and request quotas of the authenticated key
         api_response = api_instance.get_usage(scope=scope)
         print("The response of UsageApi->get_usage:\n")
         pprint(api_response)
@@ -79,9 +79,9 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Spend, reservations and budgets for the current period. |  -  |
+**200** | Current and lifetime spend, reservations and request limits. |  -  |
 **400** | Invalid request (invalid_request_error / unsupported_feature). |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **403** | Key not allowed to perform the request (forbidden). |  -  |
 **404** | Model or task not found. |  -  |
 **422** | Validation Error |  -  |

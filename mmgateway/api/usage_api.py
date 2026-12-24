@@ -55,7 +55,7 @@ class UsageApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> UsageResponse:
-        """Spend and budgets of the authenticated key
+        """Spend and request quotas of the authenticated key
 
 
         :param scope: Report only this budget scope.
@@ -129,7 +129,7 @@ class UsageApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[UsageResponse]:
-        """Spend and budgets of the authenticated key
+        """Spend and request quotas of the authenticated key
 
 
         :param scope: Report only this budget scope.
@@ -203,7 +203,7 @@ class UsageApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Spend and budgets of the authenticated key
+        """Spend and request quotas of the authenticated key
 
 
         :param scope: Report only this budget scope.

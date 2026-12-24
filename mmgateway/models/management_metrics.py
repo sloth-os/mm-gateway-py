@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List
 from mmgateway.models.counter_sample import CounterSample
 from mmgateway.models.histogram_sample import HistogramSample
+from mmgateway.models.resource_metrics import ResourceMetrics
 from mmgateway.models.selection_health import SelectionHealth
 from typing import Optional, Set
 from typing_extensions import Self
@@ -34,8 +35,9 @@ class ManagementMetrics(BaseModel):
     counters: List[CounterSample]
     enabled: StrictBool
     histograms: List[HistogramSample]
+    resources: List[ResourceMetrics]
     selection: List[SelectionHealth]
-    __properties: ClassVar[List[str]] = ["collected_at", "counters", "enabled", "histograms", "selection"]
+    __properties: ClassVar[List[str]] = ["collected_at", "counters", "enabled", "histograms", "resources", "selection"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -90,6 +92,13 @@ class ManagementMetrics(BaseModel):
                 if _item_histograms:
                     _items.append(_item_histograms.to_dict())
             _dict['histograms'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in resources (list)
+        _items = []
+        if self.resources:
+            for _item_resources in self.resources:
+                if _item_resources:
+                    _items.append(_item_resources.to_dict())
+            _dict['resources'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in selection (list)
         _items = []
         if self.selection:
@@ -113,6 +122,7 @@ class ManagementMetrics(BaseModel):
             "counters": [CounterSample.from_dict(_item) for _item in obj["counters"]] if obj.get("counters") is not None else None,
             "enabled": obj.get("enabled"),
             "histograms": [HistogramSample.from_dict(_item) for _item in obj["histograms"]] if obj.get("histograms") is not None else None,
+            "resources": [ResourceMetrics.from_dict(_item) for _item in obj["resources"]] if obj.get("resources") is not None else None,
             "selection": [SelectionHealth.from_dict(_item) for _item in obj["selection"]] if obj.get("selection") is not None else None
         })
         return _obj

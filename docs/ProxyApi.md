@@ -98,6 +98,7 @@ void (empty response body)
 **403** | Key not allowed to use this proxy. |  -  |
 **404** | No proxy configured for this domain. |  -  |
 **422** | Validation Error |  -  |
+**429** | Total request limit or rolling per-minute limit reached. |  * Retry-After - Suggested number of seconds before polling again. <br>  |
 **502** | Every upstream account failed. |  -  |
 **503** | The proxy has no configured account. |  -  |
 **504** | Generation service timed out. |  -  |
@@ -189,6 +190,7 @@ void (empty response body)
 **403** | Key not allowed to use this proxy. |  -  |
 **404** | No proxy configured for this domain. |  -  |
 **422** | Validation Error |  -  |
+**429** | Total request limit or rolling per-minute limit reached. |  * Retry-After - Suggested number of seconds before polling again. <br>  |
 **502** | Every upstream account failed. |  -  |
 **503** | The proxy has no configured account. |  -  |
 **504** | Generation service timed out. |  -  |
@@ -280,6 +282,7 @@ void (empty response body)
 **403** | Key not allowed to use this proxy. |  -  |
 **404** | No proxy configured for this domain. |  -  |
 **422** | Validation Error |  -  |
+**429** | Total request limit or rolling per-minute limit reached. |  * Retry-After - Suggested number of seconds before polling again. <br>  |
 **502** | Every upstream account failed. |  -  |
 **503** | The proxy has no configured account. |  -  |
 **504** | Generation service timed out. |  -  |
@@ -371,6 +374,7 @@ void (empty response body)
 **403** | Key not allowed to use this proxy. |  -  |
 **404** | No proxy configured for this domain. |  -  |
 **422** | Validation Error |  -  |
+**429** | Total request limit or rolling per-minute limit reached. |  * Retry-After - Suggested number of seconds before polling again. <br>  |
 **502** | Every upstream account failed. |  -  |
 **503** | The proxy has no configured account. |  -  |
 **504** | Generation service timed out. |  -  |
@@ -462,6 +466,7 @@ void (empty response body)
 **403** | Key not allowed to use this proxy. |  -  |
 **404** | No proxy configured for this domain. |  -  |
 **422** | Validation Error |  -  |
+**429** | Total request limit or rolling per-minute limit reached. |  * Retry-After - Suggested number of seconds before polling again. <br>  |
 **502** | Every upstream account failed. |  -  |
 **503** | The proxy has no configured account. |  -  |
 **504** | Generation service timed out. |  -  |
@@ -553,6 +558,7 @@ void (empty response body)
 **403** | Key not allowed to use this proxy. |  -  |
 **404** | No proxy configured for this domain. |  -  |
 **422** | Validation Error |  -  |
+**429** | Total request limit or rolling per-minute limit reached. |  * Retry-After - Suggested number of seconds before polling again. <br>  |
 **502** | Every upstream account failed. |  -  |
 **503** | The proxy has no configured account. |  -  |
 **504** | Generation service timed out. |  -  |
@@ -644,6 +650,7 @@ void (empty response body)
 **403** | Key not allowed to use this proxy. |  -  |
 **404** | No proxy configured for this domain. |  -  |
 **422** | Validation Error |  -  |
+**429** | Total request limit or rolling per-minute limit reached. |  * Retry-After - Suggested number of seconds before polling again. <br>  |
 **502** | Every upstream account failed. |  -  |
 **503** | The proxy has no configured account. |  -  |
 **504** | Generation service timed out. |  -  |

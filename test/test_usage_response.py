@@ -36,6 +36,8 @@ class TestUsageResponse(unittest.TestCase):
         if include_optional:
             return UsageResponse(
                 currency = 'USD',
+                expired = True,
+                expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 key = {
                     'key' : null
                     },
@@ -44,11 +46,15 @@ class TestUsageResponse(unittest.TestCase):
                     ],
                 object = 'usage',
                 period = { },
+                requests = { },
                 scopes = [
                     {
                         'key' : null
                         }
-                    ]
+                    ],
+                total = {
+                    'key' : null
+                    }
             )
         else:
             return UsageResponse(
@@ -56,6 +62,10 @@ class TestUsageResponse(unittest.TestCase):
                     'key' : null
                     },
                 period = { },
+                requests = { },
+                total = {
+                    'key' : null
+                    },
         )
         """
 

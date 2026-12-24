@@ -29,7 +29,7 @@ class TestUsageApi(unittest.TestCase):
     def test_get_usage(self) -> None:
         """Test case for get_usage
 
-        Spend and budgets of the authenticated key
+        Spend and request quotas of the authenticated key
         """
         pass
 

@@ -70,7 +70,9 @@ docs/ProblemDetail.md
 docs/ProxyAccount.md
 docs/ProxyApi.md
 docs/ProxyRuntime.md
+docs/RequestUsage.md
 docs/ResourceLinks.md
+docs/ResourceMetrics.md
 docs/RoutingAdjustment.md
 docs/RoutingDirective.md
 docs/RoutingInfo.md
@@ -183,7 +185,9 @@ mmgateway/models/plugin_store.py
 mmgateway/models/problem_detail.py
 mmgateway/models/proxy_account.py
 mmgateway/models/proxy_runtime.py
+mmgateway/models/request_usage.py
 mmgateway/models/resource_links.py
+mmgateway/models/resource_metrics.py
 mmgateway/models/routing_adjustment.py
 mmgateway/models/routing_directive.py
 mmgateway/models/routing_info.py
@@ -290,7 +294,9 @@ test/test_problem_detail.py
 test/test_proxy_account.py
 test/test_proxy_api.py
 test/test_proxy_runtime.py
+test/test_request_usage.py
 test/test_resource_links.py
+test/test_resource_metrics.py
 test/test_routing_adjustment.py
 test/test_routing_directive.py
 test/test_routing_info.py

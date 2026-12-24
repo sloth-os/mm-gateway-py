@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **status** | **str** |  | [optional] [default to 'ok']
 **tasks_by_status** | **Dict[str, int]** |  | 
 **uptime_seconds** | **float** |  | 
+**usage_persistent** | **bool** |  | 
 **version** | **str** |  | 
 
 ## Example

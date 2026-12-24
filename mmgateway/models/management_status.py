@@ -40,8 +40,9 @@ class ManagementStatus(BaseModel):
     status: Optional[StrictStr] = 'ok'
     tasks_by_status: Dict[str, StrictInt]
     uptime_seconds: Union[StrictFloat, StrictInt]
+    usage_persistent: StrictBool
     version: StrictStr
-    __properties: ClassVar[List[str]] = ["backend_types", "backends", "enabled_keys_count", "keys_count", "metrics_enabled", "persistent", "proxies", "revision", "status", "tasks_by_status", "uptime_seconds", "version"]
+    __properties: ClassVar[List[str]] = ["backend_types", "backends", "enabled_keys_count", "keys_count", "metrics_enabled", "persistent", "proxies", "revision", "status", "tasks_by_status", "uptime_seconds", "usage_persistent", "version"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -129,6 +130,7 @@ class ManagementStatus(BaseModel):
             "status": obj.get("status") if obj.get("status") is not None else 'ok',
             "tasks_by_status": obj.get("tasks_by_status"),
             "uptime_seconds": obj.get("uptime_seconds"),
+            "usage_persistent": obj.get("usage_persistent"),
             "version": obj.get("version")
         })
         return _obj

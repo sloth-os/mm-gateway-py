@@ -17,10 +17,12 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
+from datetime import datetime
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from mmgateway.models.budget_state import BudgetState
 from mmgateway.models.model_spend import ModelSpend
+from mmgateway.models.request_usage import RequestUsage
 from mmgateway.models.usage_period import UsagePeriod
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,16 +30,20 @@ from pydantic_core import to_jsonable_python
 
 class UsageResponse(BaseModel):
     """
-    Spend, reservations and budgets of the authenticated key.
+    Period and lifetime spend, reservations and request quotas of the authenticated key.
     """ # noqa: E501
     currency: Optional[StrictStr] = 'USD'
+    expired: Optional[StrictBool] = False
+    expires_at: Optional[datetime] = Field(default=None, description="The key's expiry time in UTC, when configured.")
     key: BudgetState
     models: Optional[List[ModelSpend]] = None
     object: Optional[StrictStr] = 'usage'
     period: UsagePeriod
+    requests: RequestUsage
     scopes: Optional[List[BudgetState]] = None
+    total: BudgetState
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["currency", "key", "models", "object", "period", "scopes"]
+    __properties: ClassVar[List[str]] = ["currency", "expired", "expires_at", "key", "models", "object", "period", "requests", "scopes", "total"]
 
     @field_validator('currency')
     def currency_validate_enum(cls, value):
@@ -113,6 +119,9 @@ class UsageResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of period
         if self.period:
             _dict['period'] = self.period.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of requests
+        if self.requests:
+            _dict['requests'] = self.requests.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in scopes (list)
         _items = []
         if self.scopes:
@@ -120,10 +129,18 @@ class UsageResponse(BaseModel):
                 if _item_scopes:
                     _items.append(_item_scopes.to_dict())
             _dict['scopes'] = _items
+        # override the default output from pydantic by calling `to_dict()` of total
+        if self.total:
+            _dict['total'] = self.total.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
+
+        # set to None if expires_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.expires_at is None and "expires_at" in self.model_fields_set:
+            _dict['expires_at'] = None
 
         return _dict
 
@@ -138,11 +155,15 @@ class UsageResponse(BaseModel):
 
         _obj = cls.model_validate({
             "currency": obj.get("currency") if obj.get("currency") is not None else 'USD',
+            "expired": obj.get("expired") if obj.get("expired") is not None else False,
+            "expires_at": obj.get("expires_at"),
             "key": BudgetState.from_dict(obj["key"]) if obj.get("key") is not None else None,
             "models": [ModelSpend.from_dict(_item) for _item in obj["models"]] if obj.get("models") is not None else None,
             "object": obj.get("object") if obj.get("object") is not None else 'usage',
             "period": UsagePeriod.from_dict(obj["period"]) if obj.get("period") is not None else None,
-            "scopes": [BudgetState.from_dict(_item) for _item in obj["scopes"]] if obj.get("scopes") is not None else None
+            "requests": RequestUsage.from_dict(obj["requests"]) if obj.get("requests") is not None else None,
+            "scopes": [BudgetState.from_dict(_item) for _item in obj["scopes"]] if obj.get("scopes") is not None else None,
+            "total": BudgetState.from_dict(obj["total"]) if obj.get("total") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

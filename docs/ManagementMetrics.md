@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **counters** | [**List[CounterSample]**](CounterSample.md) |  | 
 **enabled** | **bool** |  | 
 **histograms** | [**List[HistogramSample]**](HistogramSample.md) |  | 
+**resources** | [**List[ResourceMetrics]**](ResourceMetrics.md) |  | 
 **selection** | [**List[SelectionHealth]**](SelectionHealth.md) |  | 
 
 ## Example

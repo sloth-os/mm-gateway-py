@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from mmgateway.models.managed_budget import ManagedBudget
 from typing import Optional, Set
@@ -44,11 +45,15 @@ class ManagedKey(BaseModel):
     default_video_tag: Optional[StrictStr] = None
     deny_tags: Optional[List[StrictStr]] = None
     enabled: Optional[StrictBool] = True
+    expires_at: Optional[datetime] = Field(default=None, description="Reject new requests at or after this timestamp. Include Z or a UTC offset.")
     extra: Optional[Dict[str, Any]] = None
     id: Annotated[str, Field(strict=True)]
     key: StrictStr
+    rate_limit_rpm: Optional[Annotated[int, Field(strict=True, gt=0)]] = Field(default=None, description="Maximum requests in a rolling 60-second window.")
+    total_cost_limit_usd: Optional[Union[Annotated[float, Field(strict=True, ge=0.0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Lifetime generation spend cap, including reservations.")
+    total_request_limit: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Lifetime number of generation and proxy requests.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["allow_backends", "allow_tags", "budget", "default_audio_backend", "default_audio_tag", "default_image_backend", "default_image_tag", "default_music_backend", "default_music_tag", "default_transcription_backend", "default_transcription_tag", "default_video_backend", "default_video_tag", "deny_tags", "enabled", "extra", "id", "key"]
+    __properties: ClassVar[List[str]] = ["allow_backends", "allow_tags", "budget", "default_audio_backend", "default_audio_tag", "default_image_backend", "default_image_tag", "default_music_backend", "default_music_tag", "default_transcription_backend", "default_transcription_tag", "default_video_backend", "default_video_tag", "deny_tags", "enabled", "expires_at", "extra", "id", "key", "rate_limit_rpm", "total_cost_limit_usd", "total_request_limit"]
 
     @field_validator('id', mode="before")
     def id_validate_regular_expression(cls, value):
@@ -161,6 +166,26 @@ class ManagedKey(BaseModel):
         if self.default_video_tag is None and "default_video_tag" in self.model_fields_set:
             _dict['default_video_tag'] = None
 
+        # set to None if expires_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.expires_at is None and "expires_at" in self.model_fields_set:
+            _dict['expires_at'] = None
+
+        # set to None if rate_limit_rpm (nullable) is None
+        # and model_fields_set contains the field
+        if self.rate_limit_rpm is None and "rate_limit_rpm" in self.model_fields_set:
+            _dict['rate_limit_rpm'] = None
+
+        # set to None if total_cost_limit_usd (nullable) is None
+        # and model_fields_set contains the field
+        if self.total_cost_limit_usd is None and "total_cost_limit_usd" in self.model_fields_set:
+            _dict['total_cost_limit_usd'] = None
+
+        # set to None if total_request_limit (nullable) is None
+        # and model_fields_set contains the field
+        if self.total_request_limit is None and "total_request_limit" in self.model_fields_set:
+            _dict['total_request_limit'] = None
+
         return _dict
 
     @classmethod
@@ -188,9 +213,13 @@ class ManagedKey(BaseModel):
             "default_video_tag": obj.get("default_video_tag"),
             "deny_tags": obj.get("deny_tags"),
             "enabled": obj.get("enabled") if obj.get("enabled") is not None else True,
+            "expires_at": obj.get("expires_at"),
             "extra": obj.get("extra"),
             "id": obj.get("id"),
-            "key": obj.get("key")
+            "key": obj.get("key"),
+            "rate_limit_rpm": obj.get("rate_limit_rpm"),
+            "total_cost_limit_usd": obj.get("total_cost_limit_usd"),
+            "total_request_limit": obj.get("total_request_limit")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

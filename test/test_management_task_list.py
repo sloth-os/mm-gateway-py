@@ -37,9 +37,15 @@ class TestManagementTaskList(unittest.TestCase):
             return ManagementTaskList(
                 data = [
                     mmgateway.models.managed_task.ManagedTask(
+                        account = '', 
+                        attempts = 56, 
                         backend = '', 
                         completed_at = 56, 
+                        cost_usd = 1.337, 
                         created_at = 56, 
+                        duration_s = 1.337, 
+                        estimated_cost_usd = 1.337, 
+                        fallback = True, 
                         id = '', 
                         modality = 'image', 
                         model = '', 
@@ -55,9 +61,15 @@ class TestManagementTaskList(unittest.TestCase):
             return ManagementTaskList(
                 data = [
                     mmgateway.models.managed_task.ManagedTask(
+                        account = '', 
+                        attempts = 56, 
                         backend = '', 
                         completed_at = 56, 
+                        cost_usd = 1.337, 
                         created_at = 56, 
+                        duration_s = 1.337, 
+                        estimated_cost_usd = 1.337, 
+                        fallback = True, 
                         id = '', 
                         modality = 'image', 
                         model = '', 

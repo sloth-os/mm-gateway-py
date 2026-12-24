@@ -101,7 +101,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **412** | Configuration changed; reload before saving. |  -  |
 **422** | Validation Error |  -  |
@@ -185,7 +185,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **412** | Configuration changed; reload before saving. |  -  |
 **422** | Validation Error |  -  |
@@ -271,7 +271,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **412** | Configuration changed; reload before saving. |  -  |
 **422** | Validation Error |  -  |
@@ -355,7 +355,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **412** | Configuration changed; reload before saving. |  -  |
 **422** | Validation Error |  -  |
@@ -440,7 +440,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **422** | Validation Error |  -  |
 **503** | No usable generation service is configured. |  -  |
@@ -520,7 +520,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **422** | Validation Error |  -  |
 **503** | No usable generation service is configured. |  -  |
@@ -596,7 +596,7 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **422** | Request validation failed or a task failed. |  -  |
 **503** | No usable generation service is configured. |  -  |
@@ -672,7 +672,7 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **422** | Request validation failed or a task failed. |  -  |
 **503** | No usable generation service is configured. |  -  |
@@ -750,7 +750,7 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **422** | Request validation failed or a task failed. |  -  |
 **503** | No usable generation service is configured. |  -  |
@@ -826,7 +826,7 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **422** | Request validation failed or a task failed. |  -  |
 **503** | No usable generation service is configured. |  -  |
@@ -911,7 +911,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **412** | Configuration changed; reload before saving. |  -  |
 **422** | Validation Error |  -  |
@@ -1003,7 +1003,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **422** | Validation Error |  -  |
 **503** | No usable generation service is configured. |  -  |
@@ -1083,7 +1083,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **422** | Validation Error |  -  |
 **503** | No usable generation service is configured. |  -  |
@@ -1168,7 +1168,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **412** | Configuration changed; reload before saving. |  -  |
 **422** | Validation Error |  -  |
@@ -1255,7 +1255,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **412** | Configuration changed; reload before saving. |  -  |
 **422** | Validation Error |  -  |
@@ -1344,7 +1344,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **412** | Configuration changed; reload before saving. |  -  |
 **422** | Validation Error |  -  |
@@ -1431,7 +1431,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **412** | Configuration changed; reload before saving. |  -  |
 **422** | Validation Error |  -  |
@@ -1517,7 +1517,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **412** | Configuration changed; reload before saving. |  -  |
 **422** | Validation Error |  -  |
@@ -1602,7 +1602,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **412** | Configuration changed; reload before saving. |  -  |
 **422** | Validation Error |  -  |
@@ -1688,7 +1688,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**401** | Missing or unknown API key (unauthorized). |  -  |
+**401** | Missing, unknown or expired API key (unauthorized). |  -  |
 **404** | Model or task not found. |  -  |
 **412** | Configuration changed; reload before saving. |  -  |
 **422** | Validation Error |  -  |

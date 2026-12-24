@@ -5,9 +5,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**account** | **str** |  | [optional] 
+**attempts** | **int** |  | [optional] 
 **backend** | **str** |  | 
 **completed_at** | **int** |  | [optional] 
+**cost_usd** | **float** |  | [optional] 
 **created_at** | **int** |  | 
+**duration_s** | **float** |  | [optional] 
+**estimated_cost_usd** | **float** |  | [optional] 
+**fallback** | **bool** |  | [optional] [default to False]
 **id** | **str** |  | 
 **modality** | **str** |  | 
 **model** | **str** |  | 

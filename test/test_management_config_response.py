@@ -86,9 +86,13 @@ class TestManagementConfigResponse(unittest.TestCase):
                                 ''
                                 ], 
                             enabled = True, 
+                            expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                             extra = , 
                             id = 'gB:9JLe6iL71-aa-.Ctq:dcsc.3-8:1gAa8Xa6u61ArrlGpCQjkQVRmfnjddwcDM.:fvlxVU:5mAsDwtJsoLm0U2QzcAPbMGoFtYYnOi3Uynm7-iBPXDeXK7FerdNFR', 
-                            key = '', )
+                            key = '', 
+                            rate_limit_rpm = 0.0, 
+                            total_cost_limit_usd = 0.0, 
+                            total_request_limit = 0.0, )
                         ], 
                     outbound_proxy = '', 
                     proxies = [
@@ -177,9 +181,13 @@ class TestManagementConfigResponse(unittest.TestCase):
                                 ''
                                 ], 
                             enabled = True, 
+                            expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                             extra = , 
                             id = 'gB:9JLe6iL71-aa-.Ctq:dcsc.3-8:1gAa8Xa6u61ArrlGpCQjkQVRmfnjddwcDM.:fvlxVU:5mAsDwtJsoLm0U2QzcAPbMGoFtYYnOi3Uynm7-iBPXDeXK7FerdNFR', 
-                            key = '', )
+                            key = '', 
+                            rate_limit_rpm = 0.0, 
+                            total_cost_limit_usd = 0.0, 
+                            total_request_limit = 0.0, )
                         ], 
                     outbound_proxy = '', 
                     proxies = [

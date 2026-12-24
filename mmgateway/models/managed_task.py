@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,15 +27,21 @@ class ManagedTask(BaseModel):
     """
     ManagedTask
     """ # noqa: E501
+    account: Optional[StrictStr] = None
+    attempts: Optional[StrictInt] = None
     backend: StrictStr
     completed_at: Optional[StrictInt] = None
+    cost_usd: Optional[Union[StrictFloat, StrictInt]] = None
     created_at: StrictInt
+    duration_s: Optional[Union[StrictFloat, StrictInt]] = None
+    estimated_cost_usd: Optional[Union[StrictFloat, StrictInt]] = None
+    fallback: Optional[StrictBool] = False
     id: StrictStr
     modality: StrictStr
     model: StrictStr
     owner_key_id: StrictStr
     status: StrictStr
-    __properties: ClassVar[List[str]] = ["backend", "completed_at", "created_at", "id", "modality", "model", "owner_key_id", "status"]
+    __properties: ClassVar[List[str]] = ["account", "attempts", "backend", "completed_at", "cost_usd", "created_at", "duration_s", "estimated_cost_usd", "fallback", "id", "modality", "model", "owner_key_id", "status"]
 
     @field_validator('modality')
     def modality_validate_enum(cls, value):
@@ -90,10 +96,35 @@ class ManagedTask(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if account (nullable) is None
+        # and model_fields_set contains the field
+        if self.account is None and "account" in self.model_fields_set:
+            _dict['account'] = None
+
+        # set to None if attempts (nullable) is None
+        # and model_fields_set contains the field
+        if self.attempts is None and "attempts" in self.model_fields_set:
+            _dict['attempts'] = None
+
         # set to None if completed_at (nullable) is None
         # and model_fields_set contains the field
         if self.completed_at is None and "completed_at" in self.model_fields_set:
             _dict['completed_at'] = None
+
+        # set to None if cost_usd (nullable) is None
+        # and model_fields_set contains the field
+        if self.cost_usd is None and "cost_usd" in self.model_fields_set:
+            _dict['cost_usd'] = None
+
+        # set to None if duration_s (nullable) is None
+        # and model_fields_set contains the field
+        if self.duration_s is None and "duration_s" in self.model_fields_set:
+            _dict['duration_s'] = None
+
+        # set to None if estimated_cost_usd (nullable) is None
+        # and model_fields_set contains the field
+        if self.estimated_cost_usd is None and "estimated_cost_usd" in self.model_fields_set:
+            _dict['estimated_cost_usd'] = None
 
         return _dict
 
@@ -107,9 +138,15 @@ class ManagedTask(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "account": obj.get("account"),
+            "attempts": obj.get("attempts"),
             "backend": obj.get("backend"),
             "completed_at": obj.get("completed_at"),
+            "cost_usd": obj.get("cost_usd"),
             "created_at": obj.get("created_at"),
+            "duration_s": obj.get("duration_s"),
+            "estimated_cost_usd": obj.get("estimated_cost_usd"),
+            "fallback": obj.get("fallback") if obj.get("fallback") is not None else False,
             "id": obj.get("id"),
             "modality": obj.get("modality"),
             "model": obj.get("model"),
